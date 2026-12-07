@@ -53,6 +53,21 @@ def sections(root):
     return out
 
 
+def find_pieces(haystack, pieces):
+    """Where the first piece starts, if every piece is found in order; the first letter of a
+    piece may differ in case (a passage that starts part way into a sentence is capitalised)."""
+    start, pos = None, 0
+    for piece in pieces:
+        pattern = "[" + re.escape(piece[0].lower()) + re.escape(piece[0].upper()) + "]" + re.escape(piece[1:])
+        m = re.compile(pattern).search(haystack, pos)
+        if m is None:
+            return None
+        if start is None:
+            start = m.start()
+        pos = m.end()
+    return start
+
+
 def main():
     with urllib.request.urlopen(SOURCE) as response:
         root = ET.fromstring(response.read())
@@ -64,6 +79,11 @@ def main():
         raw = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', parts))
         # Read the string as Kotlin will: decode \uXXXX escapes.
         text = re.sub(r"\\u([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), raw).strip("…")
+        # A passage may start part way into a sentence (its first letter then capitalised), stop
+        # early (ending on a full stop), and leave words out in the middle ("…"). Each piece must
+        # appear word for word, in order, in one section.
+        text = text[:-1] if text.endswith(".") else text
+        pieces_q = [p.strip() for p in text.split("…") if p.strip()]
         book, rest = ref.split(".", 1)
         chapter, page = rest.split(", ")
         prefix = f"{ROMAN[book]}.{chapter}."
@@ -77,9 +97,9 @@ def main():
                 starts.append((len(joined), pg))
                 joined += piece
             joined_norm = re.sub(r"\s+", " ", joined)
-            if text in joined_norm:
+            at = find_pieces(joined_norm, pieces_q)
+            if at is not None:
                 # Page in force where the quotation starts.
-                at = joined_norm.index(text)
                 norm_starts = [(len(re.sub(r"\s+", " ", joined[:i])), pg) for i, pg in starts]
                 found = (name, [pg for i, pg in norm_starts if i <= at][-1])
                 break

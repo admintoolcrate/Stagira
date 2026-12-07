@@ -28,7 +28,7 @@ WHAT IT DOES
 • Automatic backup to a file you choose, plus export and import
 • Daily or weekly reminders, a reminder for any single goal, and a milestone note on the day you reach one
 • Your year in one card: days kept, longest run and milestones, to keep or share
-• Nine palettes, each with its own ink, in light and dark: Paper, Snow, Stone, Sage, Ocean, Rose, Lavender, Dusk and true Black
+• Light or dark: black on white with wine, or true black with gold; widgets as see-through as you like
 • Optional passages from Aristotle's Nicomachean Ethics, quoted word for word and sourced
 
 PRIVATE BY DESIGN

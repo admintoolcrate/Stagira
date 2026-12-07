@@ -213,7 +213,7 @@ private fun Frame(caption: String, accent: String, dark: Boolean, framed: Boolea
 @Composable
 private fun Palettes() {
     // Light, dark and black: each phone a colour in one of the modes.
-    val shown = listOf(Triple(Tone.Mono, false, false), Triple(Tone.Sage, false, false), Triple(Tone.Ocean, true, false), Triple(Tone.Rose, false, false), Triple(Tone.Gold, true, false))
+    val shown = listOf(Triple(Tone.Stagira, false, false), Triple(Tone.Stagira, true, false), Triple(Tone.Stagira, false, false), Triple(Tone.Stagira, true, false), Triple(Tone.Stagira, false, false))
     Box(Modifier.fillMaxWidth().height(360.dp)) {
         shown.forEachIndexed { i, (tone, dark, black) ->
             val angle = (i - 2) * 5f

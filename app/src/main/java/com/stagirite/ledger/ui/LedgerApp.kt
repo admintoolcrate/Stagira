@@ -200,7 +200,7 @@ private fun LedgerAppContent(
     }
 
     // Keep the home-screen widget in step with the lock and sort order.
-    LaunchedEffect(settings.widgetsLocked, settings.sortOrder, settings.widgetStyle) { runCatching { LedgerWidget.refresh(context) } }
+    LaunchedEffect(settings.widgetsLocked, settings.sortOrder, settings.widgetTransparency, settings.theme) { runCatching { LedgerWidget.refresh(context) } }
     val rawOpen = openId?.let(store::find)
     val openGoal = rawOpen?.let(vault::reveal)
     val anySealed = store.goals.any { it.isPrivate }

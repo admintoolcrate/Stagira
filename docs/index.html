@@ -3,215 +3,108 @@ title: Stagira
 body_class: home
 description: Stagira is a quiet habit tracker for Android. Pick something to give up, or something good to do each day, and it keeps count. Free, private, no ads, no account.
 ---
-<div class="hero-bg" aria-hidden="true">
-  <video id="dawn" muted loop playsinline preload="none" poster="{{ '/assets/video/dawn-poster.jpg' | relative_url }}">
-    <source src="{{ '/assets/video/dawn.webm' | relative_url }}" type="video/webm">
-    <source src="{{ '/assets/video/dawn.mp4' | relative_url }}" type="video/mp4">
-  </video>
-</div>
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>The Habit Ledger · for Android</p>
-    <h1>Count the days <em>you keep.</em></h1>
+    <p class="kicker">Stagira, a habit tracker for Android</p>
+    <h1>Count the days you keep.</h1>
     <p class="lede">Pick something to give up, or something good to do each day, and Stagira keeps count. There's nothing to tick off: you only log a slip if one happens.</p>
-    <div class="cta">
-      <span class="btn btn-solid" aria-disabled="true">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 3.5v17l9-8.5-9-8.5zm10.4 9.9 2.3 2.2-9.8 5.6 7.5-7.8zm0-2.8L6.9 2.8l9.8 5.6-2.3 2.2zm3.4 4.4-2.6-2.5 2.6-2.5 3 1.7c.9.5.9 1.1 0 1.6l-3 1.7z" fill="currentColor"/></svg>
-        <span><small>Coming soon to</small>Google Play</span>
-      </span>
-      <a class="btn btn-line" href="https://github.com/admintoolcrate/Stagira/releases">Try the test version →</a>
-    </div>
-    <ul class="ticks" aria-label="In short">
-      <li>Free, all of it</li><li>No ads</li><li>No account</li><li>Works offline</li>
-    </ul>
+    <p class="get">
+      <span class="btn btn-solid" aria-disabled="true">Coming soon to Google Play</span>
+      <a href="https://github.com/admintoolcrate/Stagira/releases">Or try the test version</a>
+    </p>
+    <p class="facts">Free, with no ads and no account. Works offline. Android 8.0 and later.</p>
   </div>
 
-  <div class="demo" aria-roledescription="carousel" aria-label="Try the app's screens and palettes">
+  <div class="demo" aria-roledescription="carousel" aria-label="The app's screens">
     <div class="phone">
-      <div class="screen" id="screen">
-        <div class="status" aria-hidden="true"><span>9:41</span><i class="cam"></i><span class="sys"><b></b><b></b><b></b></span></div>
+      <div class="screen">
         <div class="slides" id="slides" tabindex="0" aria-live="polite">
-          <div class="slide s-goals" role="group" aria-roledescription="slide" aria-label="1 of 4: Goals">
-            <div class="screen-top"><span class="screen-title">Stagira</span><span class="screen-icons" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6l2.2 1.8M17.6 16.2 19.8 18M2.5 12h3M18.5 12h3M4.2 18l2.2-1.8M17.6 7.8 19.8 6"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg></span></div>
-            <p class="screen-label">The Habit Ledger</p>
-            <p class="screen-date">Saturday 14 November</p>
-            <ul class="ledger" aria-hidden="true">
-              <li>
-                <span class="name">Drink less</span>
-                <span class="note">11 days to 75 days</span>
-                <span class="count">64<small>days</small></span>
-                <span class="line"><i style="--w:85%"></i></span>
-              </li>
-              <li class="milestone">
-                <span class="name">No phone in bed</span>
-                <span class="note">Milestone today</span>
-                <span class="count">21<small>days</small></span>
-                <span class="line"><i style="--w:100%"></i></span>
-              </li>
-              <li>
-                <span class="name">Read before bed</span>
-                <span class="note">2 days to 2 weeks</span>
-                <span class="count">12<small>days</small></span>
-                <span class="line"><i style="--w:86%"></i></span>
-              </li>
-              <li>
-                <span class="name">Morning walk</span>
-                <span class="note">Mon · Wed · Fri · Sat</span>
-                <span class="count">10<small>days</small></span>
-                <span class="line"><i style="--w:66%"></i></span>
-              </li>
-            </ul>
-            <div class="screen-quote">
-              <p>“One swallow does not make spring, nor does one fine day.”</p>
-              <span>Aristotle · NE I.7</span>
-            </div>
-            <span class="fab" aria-hidden="true">+</span>
-          </div>
-          <div class="slide s-goal" role="group" aria-roledescription="slide" aria-label="2 of 4: a goal's page">
-            <div class="s-bar"><span aria-hidden="true">←</span> Drink less</div>
-            <p class="s-kind">Vice</p>
-            <p class="s-big">64</p>
-            <p class="s-unit">days</p>
-            <p class="s-to">11 days to 75 days</p>
-            <span class="line s-line" aria-hidden="true"><i style="--w:85%"></i></span>
-            <p class="s-since">2 months, 3 days · since Sep 11, 2026</p>
-            <div class="s-btns"><span class="s-btn s-tint">Resisted an urge</span><span class="s-btn">Log a slip</span></div>
-            <div class="s-card"><p class="s-cap">Why</p><p>Clearer mornings, and more of them.</p></div>
-          </div>
-          <div class="slide s-over" role="group" aria-roledescription="slide" aria-label="3 of 4: Overview">
-            <div class="s-bar s-bar-plain">Overview</div>
-            <div class="s-card s-stats"><div><b>389</b><span>Days kept</span></div><div><b>98%</b><span>Of all days</span></div><div><b>12/14</b><span>This month</span></div></div>
-            <div class="s-card s-row"><div><b>This week</b><span>7 of 7 days kept · 4 resisted</span></div><span aria-hidden="true">›</span></div>
-            <div class="s-card s-row"><div><b>Your year</b><span>2026 in one card, to keep or share</span></div><span aria-hidden="true">›</span></div>
-            <p class="s-cap s-cap-out">Coming up</p>
-            <div class="s-card s-list">
-              <div><b>Read before bed</b><span>2 weeks · Mon 16 Nov</span><em>2</em></div>
-              <div><b>Morning walk</b><span>2 weeks · Wed 18 Nov</span><em>4</em></div>
-              <div><b>No phone in bed</b><span>30 days · Mon 23 Nov</span><em>9</em></div>
-            </div>
-          </div>
-          <div class="slide s-year" role="group" aria-roledescription="slide" aria-label="4 of 4: Your year">
-            <div class="s-bar"><span aria-hidden="true">×</span> Your year</div>
-            <div class="s-yearcard">
-              <p class="s-cap">Stagira · 2026 so far</p>
-              <p class="s-big">194</p>
-              <p class="s-sub">days kept, with nothing slipped<br>of 201 days tracked</p>
-              <div class="s-trio"><div><b>64 days</b><span>longest run</span></div><div><b class="g">99</b><span>milestones</span></div><div><b>6</b><span>urges resisted</span></div></div>
-              <ul><li>Drink less<span>198 days</span></li><li>Read before bed<span>119 days</span></li><li>Morning walk<span>50 days</span></li><li>No phone in bed<span>22 days</span></li></ul>
-            </div>
-          </div>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 6" data-name="Goals" data-desc="Each goal with its count, the next milestone and a passage from Aristotle.">
+            <img src="{{ '/play-store/screenshots/1-goals.png' | relative_url }}" alt="Stagira's goals: Drink less at 64 days, No phone in bed at 21, Read before bed at 12 and Morning walk at 10." width="1080" height="1920">
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 6" data-name="A goal" data-desc="The count, the next milestone, and a button for an urge resisted or a slip.">
+            <img src="{{ '/play-store/screenshots/2-goal.png' | relative_url }}" alt="The page for Drink less: 64 days, 11 days to 75, with Resisted an urge and Log a slip." width="1080" height="1920" loading="lazy">
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6" data-name="Overview" data-desc="Days kept across every goal, this week, your year and what is coming up.">
+            <img src="{{ '/play-store/screenshots/3-overview.png' | relative_url }}" alt="The overview: 389 days kept, this week, your year and the milestones coming up." width="1080" height="1920" loading="lazy">
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 6" data-name="Week" data-desc="This week compared with last, goal by goal.">
+            <img src="{{ '/play-store/screenshots/4-week.png' | relative_url }}" alt="The weekly review: every day kept this week, no slips and four urges resisted." width="1080" height="1920" loading="lazy">
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="5 of 6" data-name="Your year" data-desc="The year so far in one card, to keep or share. Private goals are never named.">
+            <img src="{{ '/play-store/screenshots/5-year.png' | relative_url }}" alt="Your year: 194 days kept with the longest run, milestones and urges resisted." width="1080" height="1920" loading="lazy">
+          </figure>
+          <figure class="slide dark" role="group" aria-roledescription="slide" aria-label="6 of 6" data-name="At night" data-desc="True black in dark mode.">
+            <img src="{{ '/play-store/screenshots/6-dark.png' | relative_url }}" alt="The goals list in dark mode, white on true black." width="1080" height="1920" loading="lazy">
+          </figure>
         </div>
-        <div class="tabs" aria-hidden="true">
-          <span class="tab on"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg>Goals</span>
-          <span class="tab"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Overview</span>
-        </div>
-        <i class="home-ind" aria-hidden="true"></i>
       </div>
     </div>
     <div class="controls">
       <button type="button" class="arrow" id="prev" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="dots" role="group" aria-label="Screens">
         <button type="button" class="dot-btn" aria-label="Goals" aria-current="true"></button>
-        <button type="button" class="dot-btn" aria-label="A goal's page"></button>
+        <button type="button" class="dot-btn" aria-label="A goal"></button>
         <button type="button" class="dot-btn" aria-label="Overview"></button>
+        <button type="button" class="dot-btn" aria-label="Week"></button>
         <button type="button" class="dot-btn" aria-label="Your year"></button>
+        <button type="button" class="dot-btn" aria-label="At night"></button>
       </div>
       <button type="button" class="arrow" id="next" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <div class="swatches" role="group" aria-label="Palette">
-      <button type="button" class="swatch" data-palette="Paper" aria-pressed="true" aria-label="Paper palette" title="Paper" style="--sw-page:#F3EEE4;--sw-ink:#2A2217"></button>
-      <button type="button" class="swatch" data-palette="Snow" aria-pressed="false" aria-label="Snow palette" title="Snow" style="--sw-page:#FFFFFF;--sw-ink:#111111"></button>
-      <button type="button" class="swatch" data-palette="Stone" aria-pressed="false" aria-label="Stone palette" title="Stone" style="--sw-page:#E9E9E6;--sw-ink:#1C1C1E"></button>
-      <button type="button" class="swatch" data-palette="Sage" aria-pressed="false" aria-label="Sage palette" title="Sage" style="--sw-page:#EDF2EC;--sw-ink:#1F3326"></button>
-      <button type="button" class="swatch" data-palette="Ocean" aria-pressed="false" aria-label="Ocean palette" title="Ocean" style="--sw-page:#ECF2F8;--sw-ink:#17304D"></button>
-      <button type="button" class="swatch" data-palette="Rose" aria-pressed="false" aria-label="Rose palette" title="Rose" style="--sw-page:#F8EDEB;--sw-ink:#3B1F24"></button>
-      <button type="button" class="swatch" data-palette="Lavender" aria-pressed="false" aria-label="Lavender palette" title="Lavender" style="--sw-page:#F1EFF8;--sw-ink:#29234A"></button>
-      <button type="button" class="swatch" data-palette="Dusk" aria-pressed="false" aria-label="Dusk palette" title="Dusk" style="--sw-page:#2A2B38;--sw-ink:#F2EDE4"></button>
-      <button type="button" class="swatch" data-palette="Black" aria-pressed="false" aria-label="Black palette" title="Black" style="--sw-page:#000000;--sw-ink:#FFFFFF"></button>
-    </div>
-    <p class="palette-name"><em id="palette-name">Paper</em><span id="palette-desc">Warm cream and brown-black ink: the original, bookish look.</span></p>
+    <p class="caption"><em id="caption-name">Goals</em><span id="caption-desc">Each goal with its count, the next milestone and a passage from Aristotle.</span></p>
   </div>
 </section>
 
-<section class="steps reveal" aria-labelledby="how">
-  <h2 id="how" class="label">How it works</h2>
-  <ol>
-    <li><span class="num">I</span><b>Name it.</b> <span>Something to give up or cut down on, or something good to do. Start from today, or from a day in the past.</span></li>
-    <li><span class="num">II</span><b>Live it.</b> <span>The count goes up at midnight. No daily check-in needed: every good day counts on its own.</span></li>
-    <li><span class="num">III</span><b>Try again.</b> <span>Slipped? Log it in two taps. The count starts over, and your previous run stays in your history.</span></li>
-  </ol>
-</section>
-
-<figure class="passage reveal">
-  <blockquote>Similarly we become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.</blockquote>
-  <figcaption><span><b>ARISTOTLE</b>Nicomachean Ethics II.1 · 1103b · tr. H. Rackham</span></figcaption>
-</figure>
-
-<section id="features" class="reveal" aria-labelledby="features-h">
-  <h2 id="features-h" class="label">What it does</h2>
-  <p class="section-lede">Everything you need to keep going, and nothing to keep you scrolling.</p>
-  <ul class="grid">
-    <li>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M10 5v14M14 5v14M18 5v14M4 16l16-8"/></svg>
-      <b>Vices and virtues</b>
-      <span>Give something up, cut down, or build a good habit, every day or just on the weekdays you choose.</span>
-    </li>
-    <li>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8"/></svg>
-      <b>Milestones, years ahead</b>
-      <span>Frequent at first, then on the anniversaries that matter, each marked with one of 71 passages from Aristotle.</span>
-    </li>
-    <li>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
-      <b>Calendars and stats</b>
-      <span>Month and year views for every goal, so you can see at a glance whether your runs are getting longer.</span>
-    </li>
-    <li>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
-      <b>A weekly review</b>
-      <span>This week compared with last: clean days, slips, urges resisted and milestones.</span>
-    </li>
-    <li>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
-      <b>Urges resisted</b>
-      <span>Felt the urge and didn't give in? Log it with one tap. It never counts against you.</span>
-    </li>
-    <li>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg>
-      <b>Home-screen widgets</b>
-      <span>One goal, your week, your whole ledger, or a new passage from Aristotle each day. Solid, glass, clear, Dawn or Dusk.</span>
-    </li>
-    <li>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
-      <b>Your year, in one card</b>
-      <span>Days kept, your longest run and milestones for the year so far, to keep or share. Private goals are never named.</span>
-    </li>
-    <li>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2a2 2 0 0 0 2-2"/></svg>
-      <b>Nine palettes</b>
-      <span>Paper, Snow, Stone, Sage, Ocean, Rose, Lavender, Dusk or true Black, each with its own ink, in light and dark.</span>
-    </li>
-  </ul>
-</section>
-
-<section id="private" class="private reveal" aria-labelledby="private-h">
-  <div class="private-head">
-    <h2 id="private-h" class="label">Private by design</h2>
-    <p class="private-title">What you're working on is <em>your business.</em></p>
-    <p>No account, no analytics, no ads and no servers of our own. Your ledger stays on your phone unless you choose to sync it.</p>
-    <a class="more" href="{{ '/privacy/' | relative_url }}">Read the privacy policy →</a>
+<section class="part" aria-labelledby="how">
+  <h2 id="how">How it works</h2>
+  <div class="part-body">
+    <ol class="steps">
+      <li><b>Name it.</b> <span>Something to give up or cut down on, or something good to do. Start from today, or from a day in the past.</span></li>
+      <li><b>Live it.</b> <span>The count goes up at midnight. No daily check-in needed: every good day counts on its own.</span></li>
+      <li><b>Try again.</b> <span>Slipped? Log it in two taps. The count starts over, and your previous run stays in your history.</span></li>
+    </ol>
   </div>
-  <ul class="private-list">
-    <li><b>Private titles</b><span>Give a goal a cover name, like “No more corn”, and keep the real name and note encrypted behind a PIN.</span></li>
-    <li><b>App lock</b><span>Unlock with your fingerprint, face or screen lock, and hide the app from recent apps and screenshots if you like.</span></li>
-    <li><b>Optional sync</b><span>Sync to your own Google Drive, and encrypt it with a passphrase only you know if you like.</span></li>
-    <li><b>Discreet reminders</b><span>A private goal is only ever named by its cover name, and with the app lock on, reminders name no goal at all.</span></li>
-  </ul>
 </section>
 
-<section id="faq" class="reveal" aria-labelledby="faq-h">
-  <h2 id="faq-h" class="label">Questions</h2>
-  <div class="faq">
+<section class="part" aria-label="A passage">
+  <h2>From the book</h2>
+  <figure class="passage part-body">
+    <blockquote>“We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.”</blockquote>
+    <figcaption>Aristotle, <cite>Nicomachean Ethics</cite> II.1, 1103b, tr. H. Rackham</figcaption>
+  </figure>
+</section>
+
+<section id="features" class="part" aria-labelledby="features-h">
+  <h2 id="features-h">What it does</h2>
+  <dl class="list part-body">
+    <div><dt>Vices and virtues</dt><dd>Give something up, cut down, or build a good habit, every day or just on the weekdays you choose.</dd></div>
+    <div><dt>Milestones, years ahead</dt><dd>Frequent at first, then on the anniversaries that matter, each marked with one of 71 passages from Aristotle.</dd></div>
+    <div><dt>Calendars and stats</dt><dd>Month and year views for every goal, so you can see whether your runs are getting longer.</dd></div>
+    <div><dt>A weekly review</dt><dd>This week compared with last: clean days, slips, urges resisted and milestones.</dd></div>
+    <div><dt>Urges resisted</dt><dd>Felt the urge and didn't give in? Log it with one tap. It never counts against you.</dd></div>
+    <div><dt>Home-screen widgets</dt><dd>One goal, your week, your whole ledger, or a new passage from Aristotle each day.</dd></div>
+    <div><dt>Your year, in one card</dt><dd>Days kept, your longest run and milestones for the year so far, to keep or share. Private goals are never named.</dd></div>
+    <div><dt>Light or dark</dt><dd>Black on white with wine, or true black with gold. Widgets can be as see-through as you like.</dd></div>
+  </dl>
+</section>
+
+<section id="private" class="part" aria-labelledby="private-h">
+  <h2 id="private-h">Privacy</h2>
+  <div class="part-body">
+    <p>No ads, no accounts. Everything stays on your phone, unless you turn on sync to your own Google Drive, encrypted with your passphrase if you like. <a class="more" href="{{ '/privacy/' | relative_url }}">Read the privacy policy</a></p>
+    <dl class="list">
+      <div><dt>Private titles</dt><dd>Give a goal a cover name, like “No more corn”, and keep the real name and note encrypted behind a PIN.</dd></div>
+      <div><dt>App lock</dt><dd>Unlock with your fingerprint, face or screen lock, and hide the app from recent apps and screenshots if you like.</dd></div>
+      <div><dt>Optional sync</dt><dd>Sync to your own Google Drive, and encrypt it with a passphrase only you know if you like.</dd></div>
+      <div><dt>Discreet reminders</dt><dd>A private goal is only ever named by its cover name, and with the app lock on, reminders name no goal at all.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="faq" class="part" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions</h2>
+  <div class="faq part-body">
     <details>
       <summary>Is it really free?</summary>
       <p>Yes, every feature, for everyone. There are no ads or in-app purchases, and the app doesn't even contain ad or payment code. If you'd like to help, you can <a href="{{ '/support/' | relative_url }}">support it on Ko-fi</a>.</p>
@@ -239,10 +132,11 @@ description: Stagira is a quiet habit tracker for Android. Pick something to giv
   </div>
 </section>
 
-<section class="closing reveal">
-  <p class="closing-title">One fine day doesn't make a life. <em>Many do.</em></p>
-  <div class="cta">
-    <a class="btn btn-solid" href="https://github.com/admintoolcrate/Stagira/releases">Try the test version</a>
-    <a class="btn btn-line" href="{{ '/support/' | relative_url }}">Support Stagira</a>
-  </div>
+<section class="part" aria-labelledby="family-h">
+  <h2 id="family-h">The family</h2>
+  <ul class="family part-body">
+    {%- for app in site.family %}{% unless app.name == site.title %}
+    <li><a href="{{ app.url }}"><img src="{{ '/assets/family/' | append: app.mark | append: '.svg' | relative_url }}" alt="" width="36" height="36"><b>{{ app.name }}</b><span>{{ app.line }}</span></a></li>
+    {%- endunless %}{% endfor %}
+  </ul>
 </section>

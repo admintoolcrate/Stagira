@@ -5,7 +5,12 @@ import kotlin.math.absoluteValue
 /**
  * A passage from the Nicomachean Ethics, quoted exactly from H. Rackham's
  * translation (Loeb Classical Library, 1926) as published by the Perseus
- * Digital Library. "…" marks where a sentence is entered or left part way.
+ * Digital Library.
+ * Each passage reads as a whole sentence: it starts with a capital and ends with a full stop.
+ * Where it starts part way into Rackham's sentence, the first letter is capitalised and a
+ * leading connective ("Similarly", "Hence", "And") is left off; where it stops early, it ends
+ * with a full stop. "…" marks words left out in the middle. tools/verify_quotes.py checks all
+ * of it word for word.
  */
 data class Quote(
     val text: String,
@@ -27,78 +32,67 @@ object Quotes {
     /** Words for the day you try again. */
     val slip = listOf(
         Quote(
-            "…it is the profligate who cannot be cured, whereas the unrestrained man can…",
+            "It is the profligate who cannot be cured, whereas the unrestrained man can.",
             "VII.8, 1150b",
             AKRASIA,
         ),
         Quote(
-            "And those who have become unrestrained through habit are more easily cured than those who " +
-                "are unrestrained by nature, since habit is easier to change than nature…",
+            "Those who have become unrestrained through habit are more easily cured than those who are unrestrained by nature, since habit is easier to change than nature.",
             "VII.10, 1152a",
             AKRASIA,
         ),
         Quote(
-            "Similarly we become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.",
+            "We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.",
             "II.1, 1103b",
         ),
         Quote(
-            "The virtues therefore are engendered in us neither by nature nor yet in violation of nature; " +
+            "The virtues … are engendered in us neither by nature nor yet in violation of nature; " +
                 "nature gives us the capacity to receive them, and this capacity is brought to maturity by habit.",
             "II.1, 1103a",
         ),
         Quote(
-            "…we must drag ourselves away in the opposite direction, for by steering wide of our besetting " +
-                "error we shall make a middle course. This is the method adopted by carpenters to straighten warped timber.",
+            "We must drag ourselves away in the opposite direction, for by steering wide of our besetting error we shall make a middle course. This is the method adopted by carpenters to straighten warped timber.",
             "II.9, 1109b",
         ),
         Quote(
-            "…virtue, like art, is constantly dealing with what is harder, since the harder the task the better is success.",
+            "Virtue, like art, is constantly dealing with what is harder, since the harder the task the better is success.",
             "II.3, 1105a",
         ),
         Quote(
-            "…it is easy to fail and difficult to succeed—easy to miss the target and difficult to hit it…",
+            "It is easy to fail and difficult to succeed—easy to miss the target and difficult to hit it.",
             "II.6, 1106b",
         ),
         Quote(
-            "Yet nevertheless even in adversity nobility shines through, when a man endures repeated and severe " +
-                "misfortune with patience, not owing to insensibility but from generosity and greatness of soul.",
+            "Even in adversity nobility shines through, when a man endures repeated and severe misfortune with patience, not owing to insensibility but from generosity and greatness of soul.",
             "I.10, 1100b",
         ),
         Quote(
-            "For where we are free to act we are also free to refrain from acting, and where we are able to say No " +
-                "we are also able to say Yes…",
+            "Where we are free to act we are also free to refrain from acting, and where we are able to say No we are also able to say Yes.",
             "III.5, 1113b",
         ),
         Quote(
-            "…it consequently depends on us whether we are virtuous or vicious.",
+            "It … depends on us whether we are virtuous or vicious.",
             "III.5, 1113b",
         ),
         Quote(
-            "This is why it is a hard task to be good, for it is hard to find the middle point in anything…",
+            "It is a hard task to be good, for it is hard to find the middle point in anything.",
             "II.9, 1109a",
         ),
         Quote(
-            "However, we do not blame one who diverges a little from the right course, whether on the side of " +
-                "the too much or of the too little, but one who diverges more widely…",
+            "We do not blame one who diverges a little from the right course, whether on the side of the too much or of the too little, but one who diverges more widely.",
             "II.9, 1109b",
         ),
         Quote(
-            "It is not surprising that a man should be overcome by violent and excessive pleasures or pains: " +
-                "indeed it is excusable if he succumbs after a struggle…",
+            "It is not surprising that a man should be overcome by violent and excessive pleasures or pains: indeed it is excusable if he succumbs after a struggle.",
             "VII.7, 1150b",
             "Aristotle on giving in after a real struggle.",
         ),
         Quote(
-            "…the truly good and wise man will bear all kinds of fortune in a seemly way, and will always act in " +
-                "the noblest manner that the circumstances allow; even as a good general makes the most effective " +
-                "use of the forces at his disposal, and a good shoemaker makes the finest shoe possible out of the " +
-                "leather supplied him…",
+            "The truly good and wise man will bear all kinds of fortune in a seemly way, and will always act in the noblest manner that the circumstances allow; even as a good general makes the most effective use of the forces at his disposal, and a good shoemaker makes the finest shoe possible out of the leather supplied him.",
             "I.10, 1101a",
         ),
         Quote(
-            "The second rule is to notice what are the errors to which we are ourselves most prone (as different " +
-                "men are inclined by nature to different faults)—and we shall discover what these are by observing " +
-                "the pleasure or pain that we experience…",
+            "Notice what are the errors to which we are ourselves most prone (as different men are inclined by nature to different faults)—and we shall discover what these are by observing the pleasure or pain that we experience.",
             "II.9, 1109b",
         ),
         Quote(
@@ -108,57 +102,48 @@ object Quotes {
             "Aristotle on why the pull of pleasure is hard to judge in the moment.",
         ),
         Quote(
-            "Hence our indulgences should be moderate and few, and never opposed to principle…",
+            "Our indulgences should be moderate and few, and never opposed to principle.",
             "III.12, 1119b",
             "\u201CPrinciple\u201D is Rackham\u2019s word for reason, the plan you\u2019ve chosen.",
         ),
         Quote(
-            "This is the unrestrained man: he is better than the profligate, and not absolutely bad, for in him the " +
-                "highest part of man, the fundamental principle, is still preserved.",
+            "The unrestrained man … is better than the profligate, and not absolutely bad, for in him the highest part of man, the fundamental principle, is still preserved.",
             "VII.8, 1151a",
             AKRASIA,
         ),
         Quote(
-            "…it is easier to train oneself to resist the temptations of pleasure, because these occur frequently " +
-                "in life, and to practise resistance to them involves no danger…",
+            "It is easier to train oneself to resist the temptations of pleasure, because these occur frequently in life, and to practise resistance to them involves no danger.",
             "III.12, 1119a",
             "Aristotle on why temptation, met often, can be trained against.",
         ),
         Quote(
-            "Thus much then is clear, that it is the middle disposition in each department of conduct that is to be " +
-                "praised, but that one should lean sometimes to the side of excess and sometimes to that of " +
-                "deficiency, since this is the easiest way of hitting the mean and the right course.",
+            "It is the middle disposition in each department of conduct that is to be praised, but … one should lean sometimes to the side of excess and sometimes to that of deficiency, since this is the easiest way of hitting the mean and the right course.",
             "II.9, 1109b",
         ),
         Quote(
-            "…virtue, like art, is constantly dealing with what is harder, since the harder the task the " +
-                "better is success.",
+            "Virtue, like art, is constantly dealing with what is harder, since the harder the task the better is success.",
             "II.3, 1105a",
         ),
         Quote(
-            "Hence, inasmuch as to hit the mean extremely well is difficult, the second best way to sail, as " +
-                "the saying goes, is to take the least of the evils…",
+            "Inasmuch as to hit the mean extremely well is difficult, the second best way to sail, as the saying goes, is to take the least of the evils.",
             "II.9, 1109a",
         ),
         Quote(
-            "Also he will give a small amount of pain at the moment for the sake of a large amount of " +
-                "pleasure in the future.",
+            "He will give a small amount of pain at the moment for the sake of a large amount of pleasure in the future.",
             "IV.6, 1127a",
         ),
         Quote(
-            "It appears to be pleasure that misleads the mass of mankind…",
+            "It appears to be pleasure that misleads the mass of mankind.",
             "III.4, 1113a",
             AKRASIA,
         ),
         Quote(
-            "…the self-restrained man is the man who abides by the results of his calculations, the " +
-                "unrestrained, one who readily abandons the conclusion he has reached…",
+            "The self-restrained man is the man who abides by the results of his calculations, the unrestrained, one who readily abandons the conclusion he has reached.",
             "VII.1, 1145b",
             AKRASIA,
         ),
         Quote(
-            "He consequently feels pain not only when he fails to get them, but also from his desire for " +
-                "them, since desire is accompanied by pain…",
+            "He … feels pain not only when he fails to get them, but also from his desire for them, since desire is accompanied by pain.",
             "III.11, 1119a",
             "Rackham’s “profligate” is someone ruled by appetite: the wanting itself hurts, not only going without.",
         ),
@@ -167,8 +152,7 @@ object Quotes {
     /** Words for reaching a milestone. */
     val milestone = listOf(
         Quote(
-            "It is correct therefore to say that a man becomes just by doing just actions and temperate " +
-                "by doing temperate actions; and no one can have the remotest chance of becoming good without doing them.",
+            "A man becomes just by doing just actions and temperate by doing temperate actions; and no one can have the remotest chance of becoming good without doing them.",
             "II.4, 1105b",
         ),
         Quote(
@@ -181,11 +165,11 @@ object Quotes {
             "Aristotle quoting the poet Evenus.",
         ),
         Quote(
-            "Moreover, to be happy takes a complete lifetime; for one swallow does not make spring, nor does one fine day\u2026",
+            "To be happy takes a complete lifetime; for one swallow does not make spring, nor does one fine day.",
             "I.7, 1098a",
         ),
         Quote(
-            "…temperance and hardiness will not be painful when they have become habitual.",
+            "Temperance and hardiness will not be painful when they have become habitual.",
             "X.9, 1179b",
         ),
         Quote(
@@ -194,12 +178,11 @@ object Quotes {
             "II.2, 1104a",
         ),
         Quote(
-            "Hence it is incumbent on us to control the character of our activities, since on the quality of these " +
-                "depends the quality of our dispositions.",
+            "It is incumbent on us to control the character of our activities, since on the quality of these depends the quality of our dispositions.",
             "II.1, 1103b",
         ),
         Quote(
-            "…to do these things properly is rare, praiseworthy, and noble.",
+            "To be angry with or give money to the right person, and to the right amount, and at the right time, and for the right purpose, and in the right way … is rare, praiseworthy, and noble.",
             "II.9, 1109a",
         ),
         Quote(
@@ -207,69 +190,63 @@ object Quotes {
             "III.5, 1114a",
         ),
         Quote(
-            "…so it is those who act rightly who carry off the prizes and good things of life.",
+            "It is those who act rightly who carry off the prizes and good things of life.",
             "I.8, 1099a",
         ),
         Quote(
-            "…Restraint implies mastery, which is a different matter: victory is more glorious than the mere " +
-                "avoidance of defeat.",
+            "Restraint implies mastery, which is a different matter: victory is more glorious than the mere avoidance of defeat.",
             "VII.7, 1150a",
         ),
         Quote(
-            "And he will bear changes of fortunes most nobly, and with perfect propriety in every way, being as he " +
-                "is good in very truth and four-square without reproach.",
+            "He will bear changes of fortunes most nobly, and with perfect propriety in every way, being as he is good in very truth and four-square without reproach.",
             "I.10, 1100b",
         ),
         Quote(
-            "…virtue results from the repeated performance of just and temperate actions.",
+            "Virtue results from the repeated performance of just and temperate actions.",
             "II.4, 1105b",
         ),
         Quote(
-            "…to do noble and virtuous deeds is a thing desirable for its own sake.",
+            "To do noble and virtuous deeds is a thing desirable for its own sake.",
             "X.6, 1176b",
         ),
         Quote(
-            "…those who work with pleasure always work with more discernment and with greater accuracy…",
+            "Those who work with pleasure always work with more discernment and with greater accuracy.",
             "X.5, 1175a",
         ),
         Quote(
-            "…the self-restrained man stands by principle and does not change from either cause.",
+            "The self-restrained man stands by principle and does not change from either cause.",
             "VII.9, 1151b",
         ),
         Quote(
-            "Again, everybody loves a thing more if it has cost him trouble…",
+            "Everybody loves a thing more if it has cost him trouble.",
             "IX.7, 1168a",
         ),
         Quote(
-            "The doer\u2019s achievement therefore remains, for nobility or beauty is long-lived…",
+            "The doer’s achievement … remains, for nobility or beauty is long-lived.",
             "IX.7, 1168a",
         ),
         Quote(
-            "Hence Courage itself is painful; and it is justly praised, because it is harder to endure pain than to " +
-                "abstain from pleasure.",
+            "Courage itself is painful; and it is justly praised, because it is harder to endure pain than to abstain from pleasure.",
             "III.9, 1117a",
         ),
         Quote(
-            "…he will endure them as principle dictates, for the sake of what is noble; for that is the end at which " +
-                "virtue aims.",
+            "He will endure them as principle dictates, for the sake of what is noble; for that is the end at which virtue aims.",
             "III.7, 1115b",
         ),
         Quote(
-            "Acts of virtue are noble, and are performed for the sake of their nobility…",
+            "Acts of virtue are noble, and are performed for the sake of their nobility.",
             "IV.1, 1120a",
         ),
         Quote(
-            "…in this working out of details Time seems to be a good inventor or at all events coadjutor.",
+            "Time seems to be a good inventor or at all events coadjutor.",
             "I.7, 1098a",
         ),
         Quote(
-            "And so with Courage: we become brave by training ourselves to despise and endure terrors, and " +
-                "we shall be best able to endure terrors when we have become brave.",
+            "We become brave by training ourselves to despise and endure terrors, and we shall be best able to endure terrors when we have become brave.",
             "II.2, 1104b",
         ),
         Quote(
-            "A man is temperate if he abstains from bodily pleasures and finds this abstinence itself " +
-                "enjoyable, profligate if he feels it irksome…",
+            "A man is temperate if he abstains from bodily pleasures and finds this abstinence itself enjoyable, profligate if he feels it irksome.",
             "II.3, 1104b",
         ),
         Quote(
@@ -282,21 +259,19 @@ object Quotes {
             "I.9, 1099b",
         ),
         Quote(
-            "Hence in the temperate man the appetitive element must be in harmony with principle.",
+            "In the temperate man the appetitive element must be in harmony with principle.",
             "III.12, 1119b",
         ),
         Quote(
-            "…only a fixed disposition of Courage will enable one to face sudden peril.",
+            "Only a fixed disposition of Courage will enable one to face sudden peril.",
             "III.8, 1117a",
         ),
         Quote(
-            "…by acting in dangerous situations and forming a habit of fear or of confidence we become " +
-                "courageous or cowardly.",
+            "By acting in dangerous situations and forming a habit of fear or of confidence we become courageous or cowardly.",
             "II.1, 1103b",
         ),
         Quote(
-            "…for it is a mark of virtue to feel both pleasure and pain on the right occasions and in the " +
-                "right manner.",
+            "It is a mark of virtue to feel both pleasure and pain on the right occasions and in the right manner.",
             "IV.1, 1121a",
         ),
     )
@@ -313,11 +288,11 @@ object Quotes {
     /** For the empty page: about starting, and about doing rather than talking. */
     val starting = listOf(
         Quote(
-            "…one swallow does not make spring, nor does one fine day…",
+            "One swallow does not make spring, nor does one fine day.",
             "I.7, 1098a",
         ),
         Quote(
-            "…men become builders by building houses, harpers by playing on the harp.",
+            "Men become builders by building houses, harpers by playing on the harp.",
             "II.1, 1103a",
         ),
         Quote(
@@ -327,59 +302,52 @@ object Quotes {
             "On people who talk about virtue instead of practising it.",
         ),
         Quote(
-            "And just as at the Olympic games the wreaths of victory are not bestowed upon the handsomest and " +
-                "strongest persons present, but on men who enter for the competitions…",
+            "At the Olympic games the wreaths of victory are not bestowed upon the handsomest and strongest persons present, but on men who enter for the competitions.",
             "I.8, 1099a",
         ),
         Quote(
-            "…in the practical sciences the end is not to attain a theoretic knowledge of the various subjects, " +
-                "but rather to carry out our theories in action.",
+            "In the practical sciences the end is not to attain a theoretic knowledge of the various subjects, but rather to carry out our theories in action.",
             "X.9, 1179b",
         ),
         Quote(
-            "…for no doubt the proper procedure is to begin by making a rough sketch, and to fill it in afterwards.",
+            "The proper procedure is to begin by making a rough sketch, and to fill it in afterwards.",
             "I.7, 1098a",
         ),
         Quote(
-            "…as you will become a good builder from building well, so you will become a bad one from building badly.",
+            "As you will become a good builder from building well, so you will become a bad one from building badly.",
             "II.1, 1103b",
         ),
         Quote(
-            "…moral or ethical virtue is the product of habit (ethos), and has indeed derived its name, with a slight " +
-                "variation of form, from that word.",
+            "Moral or ethical virtue is the product of habit (ethos), and has indeed derived its name, with a slight variation of form, from that word.",
             "II.1, 1103a",
         ),
         Quote(
-            "The virtues on the other hand we acquire by first having actually practised them, just as we do " +
+            "The virtues … we acquire by first having actually practised them, just as we do " +
                 "the arts.",
             "II.1, 1103a",
         ),
         Quote(
-            "This is shown by the way in which men train themselves for some contest or pursuit: they " +
-                "practice continually.",
+            "Men train themselves for some contest or pursuit: they practice continually.",
             "III.5, 1114a",
         ),
         Quote(
-            "…virtue in active exercise cannot be inoperative—it will of necessity act, and act well.",
+            "Virtue in active exercise cannot be inoperative—it will of necessity act, and act well.",
             "I.8, 1099a",
         ),
         Quote(
-            "And further, the life of active virtue is essentially pleasant.",
+            "The life of active virtue is essentially pleasant.",
             "I.8, 1099a",
         ),
         Quote(
-            "Virtue is displayed in doing good rather than in having good done to one, and in performing " +
-                "noble acts rather than in avoiding base ones…",
+            "Virtue is displayed in doing good rather than in having good done to one, and in performing noble acts rather than in avoiding base ones.",
             "IV.1, 1120a",
         ),
         Quote(
-            "It is therefore not of small moment whether we are trained from childhood in one set of habits " +
-                "or another…",
+            "It is … not of small moment whether we are trained from childhood in one set of habits or another.",
             "II.1, 1103b",
         ),
         Quote(
-            "…it is the active exercise of our faculties in conformity with virtue that causes happiness, " +
-                "and the opposite activities its opposite.",
+            "It is the active exercise of our faculties in conformity with virtue that causes happiness, and the opposite activities its opposite.",
             "I.10, 1100b",
         ),
     )

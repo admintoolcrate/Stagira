@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme-key="{{ site.theme_key }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- comment -%} The same layout in Stagira, Lyceum, Telos, Kairos and Galene; what differs lives in _config.yml. {%- endcomment -%}
   {%- assign full_title = site.title | append: " — " | append: site.tagline -%}
   {%- if page.title and page.title != site.title %}{% assign full_title = page.title | append: " · " | append: site.title %}{% endif %}
   {%- assign desc = page.description | default: site.description %}
+  {%- assign v = site.time | date: '%s' %}
   <title>{{ full_title }}</title>
   <meta name="description" content="{{ desc }}">{% if page.noindex %}
   <meta name="robots" content="noindex">{% endif %}
@@ -15,38 +17,37 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:title" content="{{ full_title }}">
   <meta property="og:description" content="{{ desc }}">
-  <meta property="og:image" content="{{ '/assets/og.jpg' | absolute_url }}?v={{ site.time | date: '%s' }}">
+  <meta property="og:image" content="{{ '/assets/og.jpg' | absolute_url }}?v={{ v }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Stagira: Count the days you keep. A quiet habit tracker for Android.">
+  <meta property="og:image:alt" content="{{ site.og_alt }}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{{ '/assets/og.jpg' | absolute_url }}?v={{ site.time | date: '%s' }}">
+  <meta name="twitter:image" content="{{ '/assets/og.jpg' | absolute_url }}?v={{ v }}">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="{{ '/assets/tally.svg' | relative_url }}" type="image/svg+xml">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ '/play-store/graphics/icon-512.png' | relative_url }}">
   <script>
     /* Light or dark, as chosen with the toggle, else as the system says. Set before paint. */
-    (function(){var r=document.documentElement,t;try{t=localStorage.getItem('stagira-theme');}catch(e){}if(t)r.setAttribute('data-theme',t);if('IntersectionObserver' in window)r.classList.add('js');})();
+    (function(){var r=document.documentElement,t;try{t=localStorage.getItem(r.getAttribute('data-theme-key'));}catch(e){}if(t)r.setAttribute('data-theme',t);})();
   </script>
   <link rel="preload" href="{{ '/assets/fonts/inter.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/eb-garamond.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% if page.body_class == 'home' %}
-  <script src="{{ '/assets/palettes.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ v }}">
 </head>
 <body class="{{ page.body_class | default: 'page' }}">
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
     <div class="bar-inner">
-      <a class="mark" href="{{ '/' | relative_url }}" aria-label="Stagira, home">
-        <img src="{{ '/assets/tally.svg' | relative_url }}" alt="" width="30" height="30">
-        <span>Stagira</span>
+      <a class="mark" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
+        <img src="{{ '/assets/mark.svg' | relative_url }}" alt="" width="30" height="30">
+        <span>{{ site.title }}</span>
       </a>
       <nav class="nav" aria-label="Main">
-        <a href="{{ '/#features' | relative_url }}">Features</a>
+        <a href="{{ '/#features' | relative_url }}">What it does</a>
         <a href="{{ '/#private' | relative_url }}">Privacy</a>
-        <a href="{{ '/#faq' | relative_url }}">FAQ</a>
+        <a href="{{ '/#faq' | relative_url }}">Questions</a>
         <a href="{{ '/support/' | relative_url }}"{% if page.url == '/support/' %} aria-current="page"{% endif %}>Support us</a>
       </nav>
       <button class="theme" id="theme" type="button" aria-label="Switch between light and dark" title="Light or dark">
@@ -60,88 +61,34 @@
   <footer class="foot">
     <div class="foot-inner">
       <div class="foot-brand">
-        <a class="mark" href="{{ '/' | relative_url }}"><img src="{{ '/assets/tally.svg' | relative_url }}" alt="" width="24" height="24"><span>Stagira</span></a>
-        <p>A quiet ledger of the days you keep. Free, private, no ads.</p>
-        {% if site.kofi %}<a class="kofi" href="{{ site.kofi }}" target="_blank" rel="noopener">☕ Support Stagira</a>{% endif %}
+        <a class="mark" href="{{ '/' | relative_url }}"><img src="{{ '/assets/mark.svg' | relative_url }}" alt="" width="24" height="24"><span>{{ site.title }}</span></a>
       </div>
       <nav class="foot-links" aria-label="Footer">
         <div>
-          <p class="foot-head">App</p>
-          <a href="{{ '/#features' | relative_url }}">Features</a>
-          <a href="{{ '/#faq' | relative_url }}">FAQ</a>
-          <a href="https://github.com/admintoolcrate/Stagira/releases">Test versions</a>
-          <a href="https://github.com/admintoolcrate/Stagira">Source code</a>
+          <p class="foot-head">{{ site.title }}</p>
+          <a href="{{ '/#features' | relative_url }}">What it does</a>
+          <a href="{{ '/#faq' | relative_url }}">Questions</a>
+          <a href="{{ site.repo }}">Source code</a>
+          <a href="{{ site.repo }}/issues/new">Report a problem</a>
         </div>
         <div>
-          <p class="foot-head">About</p>
+          <p class="foot-head">Your data</p>
           <a href="{{ '/privacy/' | relative_url }}">Privacy policy</a>
-          <a href="{{ '/support/' | relative_url }}">Support us</a>
+          {%- assign delete_page = site.pages | where: "url", "/delete-data/" | first %}{% if delete_page %}
+          <a href="{{ '/delete-data/' | relative_url }}">Delete your data</a>{% endif %}
           <a href="mailto:admin.toolcrate@gmail.com">Contact</a>
+          {% if site.kofi %}<a href="{{ '/support/' | relative_url }}">Support us</a>{% endif %}
+        </div>
+        <div>
+          <p class="foot-head">The family</p>
+          {%- for app in site.family %}{% unless app.name == site.title %}
+          <a href="{{ app.url }}">{{ app.name }}</a>{% endunless %}{% endfor %}
           <a href="https://toolcrate.cc">toolcrate.cc</a>
         </div>
       </nav>
+      <p class="foot-small">{{ site.footer_blurb }} © {{ site.time | date: '%Y' }} {{ site.title }}, a <a href="https://toolcrate.cc/other-crates.html">toolcrate</a> project. Set in Inter and EB Garamond (SIL Open Font License).{% if site.credits %} {{ site.credits }}{% endif %}</p>
     </div>
-    <p class="foot-small">© {{ site.time | date: '%Y' }} Stagira, a <a href="https://toolcrate.cc/other-crates.html">toolcrate</a> project. Set in Inter and EB Garamond (SIL Open Font License). Quotations from Aristotle, <i>Nicomachean Ethics</i>, tr. H. Rackham, via the Perseus Digital Library (CC BY-SA 4.0).</p>
   </footer>
-  <script>
-    (function(){
-      var root=document.documentElement, btn=document.getElementById('theme');
-      function current(){return root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
-      btn.addEventListener('click',function(){var t=current()==='dark'?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('stagira-theme',t);}catch(e){}});
-      /* Let each section drift in when it comes into view. */
-      if('IntersectionObserver' in window){
-        var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
-        document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
-      }
-      /* Morning light behind the top of the home page: plays only while on screen, and never
-         with reduced motion or data saver on (the still image shows instead). */
-      /* The phone on the home page: swipe between screens (or use the dots, or the arrow keys),
-         and try the app's eight palettes, in light or dark to match the page. */
-      var screen=document.getElementById('screen'), slides=document.getElementById('slides');
-      if(screen&&slides&&window.STAGIRA_PALETTES){
-        var dots=[].slice.call(document.querySelectorAll('.dot-btn')), sw=[].slice.call(document.querySelectorAll('.swatch'));
-        var nameEl=document.getElementById('palette-name'), descEl=document.getElementById('palette-desc'), chosen='Paper';
-        var prev=document.getElementById('prev'), next=document.getElementById('next'), tabs=[].slice.call(document.querySelectorAll('.tab'));
-        var isDark=function(){return (root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';};
-        var paint=function(){
-          var t=STAGIRA_PALETTES[chosen][isDark()?'dark':'light'], st=screen.style;
-          st.setProperty('--paper',t.page);st.setProperty('--card-solid',t.card);st.setProperty('--tint',t.tint);
-          st.setProperty('--ink',t.ink);st.setProperty('--muted',t.muted);st.setProperty('--gold',t.accent);
-          st.setProperty('--line',t.line);st.setProperty('--rule',t.hairline);
-          sw.forEach(function(b){var p=STAGIRA_PALETTES[b.getAttribute('data-palette')][isDark()?'dark':'light'];b.style.setProperty('--sw-page',p.page);b.style.setProperty('--sw-ink',p.ink);});
-        };
-        sw.forEach(function(b){b.addEventListener('click',function(){
-          chosen=b.getAttribute('data-palette');sw.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-          nameEl.textContent=chosen;descEl.textContent=STAGIRA_PALETTES[chosen].desc;paint();
-        });});
-        var go=function(i){slides.scrollTo({left:i*slides.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
-        dots.forEach(function(d,i){d.addEventListener('click',function(){go(i);});});
-        var at=function(){return Math.round(slides.scrollLeft/slides.clientWidth);};
-        /* Dots, arrows and the app's own tab bar follow the screen in view (Goals: the list and a goal; Overview: the rest). */
-        var sync=function(){var i=at();dots.forEach(function(d,j){if(j===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});
-          prev.disabled=i===0;next.disabled=i===dots.length-1;tabs.forEach(function(t,j){t.classList.toggle('on',j===(i<2?0:1));});};
-        slides.addEventListener('scroll',sync,{passive:true});sync();
-        prev.addEventListener('click',function(){go(Math.max(at()-1,0));});
-        next.addEventListener('click',function(){go(Math.min(at()+1,dots.length-1));});
-        slides.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(Math.min(at()+1,dots.length-1));e.preventDefault();}if(e.key==='ArrowLeft'){go(Math.max(at()-1,0));e.preventDefault();}});
-        /* Drag with a mouse, too: phones swipe natively. */
-        var dragX=null,startLeft=0;
-        slides.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dragX=e.clientX;startLeft=slides.scrollLeft;slides.style.scrollSnapType='none';});
-        addEventListener('pointermove',function(e){if(dragX===null)return;slides.scrollLeft=startLeft-(e.clientX-dragX);});
-        addEventListener('pointerup',function(e){if(dragX===null)return;var moved=e.clientX-dragX;dragX=null;slides.style.scrollSnapType='';
-          var i=Math.round(startLeft/slides.clientWidth)+(moved<-40?1:moved>40?-1:0);go(Math.max(0,Math.min(dots.length-1,i)));});
-        btn.addEventListener('click',function(){setTimeout(paint,0);});
-        matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
-        paint();
-      }
-      var v=document.getElementById('dawn');
-      if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)){
-        var play=function(){var p=v.play();if(p&&p.catch)p.catch(function(){});};
-        if('IntersectionObserver' in window){
-          new IntersectionObserver(function(es){es[0].isIntersecting?play():v.pause();}).observe(v);
-        }else{play();}
-      }
-    })();
-  </script>
+  <script src="{{ '/assets/site.js' | relative_url }}?v={{ v }}" defer></script>
 </body>
 </html>
