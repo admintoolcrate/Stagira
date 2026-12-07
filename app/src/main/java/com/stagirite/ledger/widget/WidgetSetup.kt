@@ -48,7 +48,6 @@ import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.lifecycle.lifecycleScope
 import com.stagirite.ledger.LedgerApplication
 import com.stagirite.ledger.data.ThemeMode
-import com.stagirite.ledger.data.WidgetStyle
 import com.stagirite.ledger.ui.DuskGradient
 import com.stagirite.ledger.ui.EmojiGlyph
 import com.stagirite.ledger.ui.LedgerTheme
@@ -58,16 +57,14 @@ import com.stagirite.ledger.ui.Space
 import kotlinx.coroutines.launch
 
 /**
- * A widget's own settings, opened when it's placed (the Goal widget) or from the
- * widget itself (long-press → settings): its background, and for the Goal widget,
- * which goal it shows. With the app lock on, the goal list asks for the lock first,
+ * The Goal widget's one setting, opened when it's placed or from the widget itself
+ * (long-press → settings): which goal it shows. (Every widget's background follows
+ * Appearance → Widget transparency.) With the app lock on, the goal list asks for the lock first,
  * since it shows goal names (cover names for private ones).
  */
 class WidgetSetup : FragmentActivity() {
     private var unlocked by mutableStateOf(false)
 
-    /** The widget's own style, or null for "as the app's setting". */
-    private var style by mutableStateOf<WidgetStyle?>(null)
     private var goalId by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -90,7 +87,6 @@ class WidgetSetup : FragmentActivity() {
             runCatching {
                 val glanceId = GlanceAppWidgetManager(this@WidgetSetup).getGlanceIdBy(appWidgetId)
                 val prefs = getAppWidgetState(this@WidgetSetup, PreferencesGlanceStateDefinition, glanceId)
-                style = widgetStyle(prefs[WidgetStyleKey], WidgetStyle.Solid).takeIf { prefs[WidgetStyleKey] != null }
                 if (isGoal) prefs[GoalWidget.ChosenGoal]?.let { goalId = it }
             }
         }
@@ -123,13 +119,15 @@ class WidgetSetup : FragmentActivity() {
                             style = MaterialTheme.typography.headlineSmall,
                         )
                         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                            Spacer(Modifier.height(Space.l))
-                            SectionHeading("Background")
-                            StyleRow(null, "As set in Appearance (${app.settings.widgetStyle.label})", style == null) { style = null }
-                            WidgetStyle.entries.forEach { s -> StyleRow(s, s.label, style == s) { style = s } }
-
+                            if (!isGoal) {
+                                Spacer(Modifier.height(Space.l))
+                                Text(
+                                    "Its background follows Settings → Appearance → Widget transparency.",
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                             if (isGoal) {
-                                Spacer(Modifier.height(Space.xl))
+                                Spacer(Modifier.height(Space.l))
                                 SectionHeading("Show which goal?")
                                 val goals = app.store.goals
                                 when {
@@ -178,8 +176,7 @@ class WidgetSetup : FragmentActivity() {
                 val glanceId = GlanceAppWidgetManager(this@WidgetSetup).getGlanceIdBy(appWidgetId)
                 // Writing the widget's own state is what makes a running widget redraw.
                 updateAppWidgetState(this@WidgetSetup, glanceId) { prefs ->
-                    val s = style
-                    if (s == null) prefs.remove(WidgetStyleKey) else prefs[WidgetStyleKey] = s.name
+                    prefs.remove(WidgetStyleKey)
                     if (isGoal && chosenGoal != null) prefs[GoalWidget.ChosenGoal] = chosenGoal
                 }
                 glanceFor(provider).update(this@WidgetSetup, glanceId)
@@ -194,41 +191,5 @@ class WidgetSetup : FragmentActivity() {
         provider.endsWith("OverviewWidgetReceiver") -> OverviewWidget()
         provider.endsWith("QuoteWidgetReceiver") -> QuoteWidget()
         else -> LedgerWidget()
-    }
-}
-
-@Composable
-private fun StyleRow(style: WidgetStyle?, label: String, selected: Boolean, onClick: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(vertical = Space.xs),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(selected = selected, onClick = onClick)
-        Swatch(style)
-        Spacer(Modifier.width(Space.m))
-        Text(label, style = MaterialTheme.typography.bodyLarge)
-    }
-}
-
-/** A small preview of each background. */
-@Composable
-private fun Swatch(style: WidgetStyle?) {
-    val shape = RoundedCornerShape(10.dp)
-    val edge = MaterialTheme.colorScheme.outlineVariant
-    val base = Modifier.size(width = 40.dp, height = 28.dp)
-    val modifier = when (style) {
-        null -> base.border(1.dp, MaterialTheme.colorScheme.outline, shape)
-        WidgetStyle.Solid -> base.background(MaterialTheme.colorScheme.background, shape).border(1.dp, edge, shape)
-        WidgetStyle.Translucent -> base.background(Color(0x99FCFBF8), shape).border(1.dp, edge, shape)
-        WidgetStyle.Clear -> base.background(Color(0xFF6B6F78), shape)
-        WidgetStyle.Dusk -> base.background(Brush.linearGradient(DuskGradient), shape)
-        WidgetStyle.Dawn -> base.background(Brush.linearGradient(listOf(Color(0xFFF7E1CC), Color(0xFFF3D9D8), Color(0xFFE6E1F0))), shape)
-        WidgetStyle.Black -> base.background(Color.Black, shape)
-    }
-    Box(modifier, contentAlignment = Alignment.Center) {
-        if (style == WidgetStyle.Clear) Text("Aa", color = Color.White, style = MaterialTheme.typography.labelSmall)
     }
 }

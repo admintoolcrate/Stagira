@@ -1,5 +1,6 @@
 package com.stagirite.ledger.ui
 
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.BorderStroke
 
 import androidx.compose.animation.core.Animatable
@@ -134,15 +135,31 @@ fun ThinProgress(progress: Float, modifier: Modifier = Modifier, gold: Boolean =
 /** A small, spaced-out capital label above a group. */
 @Composable
 fun SectionHeading(title: String, modifier: Modifier = Modifier) {
-    Text(
-        title.uppercase(),
-        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.8.sp),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = modifier
-            .padding(start = 4.dp, bottom = 8.dp)
-            .semantics { heading() },
-    )
+    // Plain words, not letter-spaced capitals, under a short accent rule as on the family's
+    // covers (docs/family-look.md).
+    Column(modifier.padding(start = 4.dp, bottom = 8.dp)) {
+        AccentRule(Modifier.width(20.dp), strong = true)
+        Spacer(Modifier.height(8.dp))
+        Text(
+            title,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.semantics { heading() },
+        )
+    }
 }
+
+/**
+ * An accent line (docs/family-look.md, "Accent lines"): above a section's name, beside a passage.
+ * Wine by day, gold at night; dividers between items stay hairlines.
+ */
+@Composable
+fun AccentRule(modifier: Modifier = Modifier, strong: Boolean = false) =
+    androidx.compose.material3.HorizontalDivider(
+        modifier,
+        thickness = if (strong) 1.5.dp else 0.75.dp,
+        color = MaterialTheme.colorScheme.primary.copy(alpha = if (strong) 1f else 0.6f),
+    )
 
 /** A number that rolls up or down to its new value. */
 @Composable
@@ -276,53 +293,38 @@ fun GoalIcon(icon: String, modifier: Modifier = Modifier, tile: Dp = 44.dp) {
     }
 }
 
-/** "VICE" / "VIRTUE", small and spaced. */
+/** "Vice" / "Virtue", small and plain. */
 @Composable
 fun KindLabel(kind: GoalKind?, modifier: Modifier = Modifier) {
     if (kind == null) return
     Text(
-        kind.label.uppercase(),
-        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.4.sp),
+        kind.label.lowercase().replaceFirstChar { it.uppercase() },
+        style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier,
     )
 }
 
 /**
- * A quotation set apart: a large thin opening mark, the passage in light type
- * with generous leading, then a short rule and the attribution in small capitals.
+ * A quotation, set as a book would set it: the passage in inverted commas, then who said it
+ * and where, in a quiet line beneath.
  */
 @Composable
 fun QuoteBlock(quote: Quote, modifier: Modifier = Modifier) {
     // Turned off under Settings → Personalise.
     if (!LocalUiPrefs.current.quotes) return
-    Column(modifier.fillMaxWidth()) {
-        // The passage and both marks are set in the bundled serif, so they look the same on
-        // every phone: the opening mark at the top left, its twin at the bottom right.
-        QuoteMark("\u201C", TextAlign.Start)
-        Text(quote.text, style = LedgerType.passage)
-        QuoteMark("\u201D", TextAlign.End)
-        Spacer(Modifier.height(Space.xs))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Spacer(
-                Modifier
-                    .width(20.dp)
-                    .height(1.dp)
-                    .background(MaterialTheme.colorScheme.onBackground),
-            )
-            Spacer(Modifier.width(12.dp))
-            Column {
-                Text(
-                    "ARISTOTLE",
-                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.8.sp, fontWeight = FontWeight.Medium),
-                )
-                Text(
-                    "${quote.work} \u00B7 tr. H. Rackham",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
+    // A passage: Stagira's accent line runs down its left side.
+    Row(modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min)) {
+    Box(Modifier.width(2.dp).fillMaxHeight().background(MaterialTheme.colorScheme.primary))
+    Spacer(Modifier.width(14.dp))
+    Column(Modifier.weight(1f)) {
+        Text("\u201C${quote.text}\u201D", style = LedgerType.passage)
+        Spacer(Modifier.height(Space.s))
+        Text(
+            "Aristotle, ${quote.work}, tr. H. Rackham",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         quote.note?.let {
             Spacer(Modifier.height(12.dp))
             Text(
@@ -332,18 +334,7 @@ fun QuoteBlock(quote: Quote, modifier: Modifier = Modifier) {
             )
         }
     }
-}
-
-@Composable
-private fun QuoteMark(mark: String, align: TextAlign) {
-    Text(
-        mark,
-        style = LedgerType.mark.copy(platformStyle = PlatformTextStyle(includeFontPadding = false)),
-        color = MaterialTheme.colorScheme.outline,
-        textAlign = align,
-        // The glyph sits high in its line; a short box trims the space beneath it.
-        modifier = Modifier.fillMaxWidth().height(24.dp).clearAndSetSemantics {},
-    )
+    }
 }
 
 /** Asks for a numeric PIN, optionally twice. */
@@ -426,12 +417,9 @@ fun Wordmark(modifier: Modifier = Modifier, large: Boolean = true, subtitleAlpha
             maxLines = 1,
         )
         if (subtitleAlpha > 0.01f) {
-            Text(
-                APP_SUBTITLE.uppercase(),
-                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 2.2.sp, fontWeight = FontWeight.Medium),
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = subtitleAlpha),
-                maxLines = 1,
-            )
+            // The family's short accent rule under the name, as on the covers (docs/family-look.md).
+            Spacer(Modifier.height(6.dp))
+            AccentRule(Modifier.width(28.dp).graphicsLayer { alpha = subtitleAlpha }, strong = true)
         }
     }
 }

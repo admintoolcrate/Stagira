@@ -30,49 +30,21 @@ data class Tokens(
     val accent: Long, val line: Long, val hairline: Long, val raised: Long, val high: Long, val lowest: Long,
     /** The accent colour itself: progress lines, tabs, the chosen things. */
     val brand: Long = ink,
+    /** Text and icons on [brand]: the foil on the cloth, or the cloth on the foil. */
+    val onBrand: Long = page,
 )
 
 /**
- * The accent: the one colour on a white or black page. It tints what's chosen or kept,
- * and draws the progress lines and tabs; the type stays black or white, and milestones
- * keep their muted gold. Chosen under Settings → Appearance, with the mode (Auto, White
- * or Black).
+ * Stagira's colours (docs/family-look.md), its cover's: wine cloth `#2C1418` and gold foil `#DDB46C`.
+ * By day the accent is the cloth with gold on it; on true black, the gold with cloth on it. It fills the
+ * main buttons and draws the progress lines, tabs, accent lines and the chosen things; the type
+ * stays black or white. There is one, on purpose: the family keeps its choices few.
  */
 enum class Tone(val label: String, val blurb: String, val light: Tokens, val dark: Tokens) {
-    Mono(
-        "Mono", "No colour at all: black on white, white on black.",
-        white(brand = 0xFF111111, tint = 0xFFECECEA),
-        black(brand = 0xFFFFFFFF, tint = 0xFF262626),
-    ),
-    Gold(
-        "Gold", "The muted gold of the milestones, everywhere.",
-        white(brand = 0xFF8F6E3C, tint = 0xFFF1E6D3),
-        black(brand = 0xFFD6B47A, tint = 0xFF3A3022),
-    ),
-    Sage(
-        "Sage", "A calm forest green.",
-        white(brand = 0xFF3F6B4E, tint = 0xFFDCE9DE),
-        black(brand = 0xFF9CC5A8, tint = 0xFF22362A),
-    ),
-    Ocean(
-        "Ocean", "A clear sea blue.",
-        white(brand = 0xFF2E5C8A, tint = 0xFFDCE8F4),
-        black(brand = 0xFF98BCE3, tint = 0xFF1D3248),
-    ),
-    Rose(
-        "Rose", "A warm, deep rose.",
-        white(brand = 0xFF9B4A57, tint = 0xFFF4DEE0),
-        black(brand = 0xFFE3A5AE, tint = 0xFF3F2328),
-    ),
-    Lavender(
-        "Lavender", "A soft violet.",
-        white(brand = 0xFF5E4FA2, tint = 0xFFE5E0F5),
-        black(brand = 0xFFB6A9EC, tint = 0xFF2E2848),
-    ),
-    Clay(
-        "Clay", "An earthy terracotta.",
-        white(brand = 0xFFA65733, tint = 0xFFF6E1D6),
-        black(brand = 0xFFE8A383, tint = 0xFF3E281E),
+    Stagira(
+        "Wine and gold", "Wine by day, gold at night.",
+        white(brand = 0xFF2C1418, tint = 0xFFF3E5CC, onBrand = 0xFFDDB46C),
+        black(brand = 0xFFDDB46C, tint = 0xFF2C1418, onBrand = 0xFF2C1418),
     ),
     ;
 
@@ -80,16 +52,11 @@ enum class Tone(val label: String, val blurb: String, val light: Tokens, val dar
     val black: Tokens get() = dark
 
     companion object {
-        /** New users start with no colour: black on white, or white on black. */
-        val Default = Mono
+        val Default = Stagira
 
-        /** The accent saved under [name]; older palette names map to the nearest accent. */
-        fun of(name: String?): Tone = when (name) {
-            "Snow", "Stone", "Black" -> Mono
-            "Paper" -> Gold
-            "Dusk" -> Lavender
-            else -> entries.firstOrNull { it.name == name } ?: Default
-        }
+        /** Older versions saved an accent by name; every name now gives Stagira's own colour. */
+        @Suppress("UNUSED_PARAMETER")
+        fun of(name: String?): Tone = Stagira
     }
 }
 
@@ -97,10 +64,10 @@ internal fun colorsFor(tone: Tone, dark: Boolean, black: Boolean = false) = (if 
     val c = { v: Long -> Color(v) }
     val base = if (dark || black) darkColorScheme() else lightColorScheme()
     base.copy(
-        primary = c(t.ink), onPrimary = c(t.page),
-        primaryContainer = c(t.raised), onPrimaryContainer = c(t.ink),
+        primary = c(t.brand), onPrimary = c(t.onBrand),
+        primaryContainer = c(t.tint), onPrimaryContainer = c(t.ink),
         // The accent: progress lines, tabs and the chosen things.
-        secondary = c(t.brand), onSecondary = c(t.page),
+        secondary = c(t.brand), onSecondary = c(t.onBrand),
         // The soft tint for selected and kept, a quieter stand-in for solid ink.
         secondaryContainer = c(t.tint), onSecondaryContainer = c(t.ink),
         tertiary = c(t.accent), onTertiary = c(t.card),
@@ -115,10 +82,10 @@ internal fun colorsFor(tone: Tone, dark: Boolean, black: Boolean = false) = (if 
     )
 }
 
-/** The website's "dusk" panel: a deep blue-violet into warm brown, for the year card. */
-val DuskGradient = listOf(Color(0xFF2A2B38), Color(0xFF34303A), Color(0xFF43362F))
-val OnDusk = Color(0xFFF2EDE4)
-val DuskGold = Color(0xFFD0AE74)
+/** Stagira's cloth, as on its store graphics and website: a plain wine ground with gold, for the year card. */
+val DuskGradient = listOf(Color(0xFF2C1418), Color(0xFF2C1418))
+val OnDusk = Color(0xFFF3E4D8)
+val DuskGold = Color(0xFFDDB46C)
 
 /** Inter at one weight, picked from its variable weight axis. */
 @OptIn(ExperimentalTextApi::class)

@@ -1,6 +1,13 @@
 package com.stagirite.ledger.ui
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.runtime.setValue
+import kotlin.math.roundToInt
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Slider
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -61,26 +68,24 @@ import com.stagirite.ledger.data.Goal
 import com.stagirite.ledger.data.GoalKind
 import com.stagirite.ledger.data.SortOrder
 import com.stagirite.ledger.data.ThemeMode
-import com.stagirite.ledger.data.WidgetStyle
 import com.stagirite.ledger.widget.LedgerWidget
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 /**
- * Settings → Appearance, on a page of its own, laid out as on the website: a live preview
- * of the app at the top, then the mode (Auto, Light, Dark or Black), the colour, and the
- * widgets' background. Every choice applies at once, and the preview shows it.
+ * Settings → Appearance, on a page of its own: a live preview of the app at the top, then the
+ * two choices every ToolCrate app has (docs/family-look.md): Light or Dark, and how see-through
+ * the widgets are. Every choice applies at once, and the preview shows it.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppearanceScreen(
     mode: ThemeMode,
     tone: Tone,
-    widgetStyle: WidgetStyle,
+    widgetTransparency: Int,
     goals: List<Goal>,
     onMode: (ThemeMode) -> Unit,
-    onTone: (Tone) -> Unit,
-    onWidgetStyle: (WidgetStyle) -> Unit,
+    onWidgetTransparency: (Int) -> Unit,
     onBack: () -> Unit,
 ) {
     Scaffold(
@@ -110,12 +115,14 @@ fun AppearanceScreen(
             Preview(goals, tone, dark, false)
 
             Spacer(Modifier.height(Space.xl))
-            SectionHeading("Mode")
-            val modes = ThemeMode.entries
+            SectionHeading("Theme")
+            // Until you choose, Stagira follows the phone: show whichever it is drawing.
+            val shown = if (dark) ThemeMode.Dark else ThemeMode.Light
+            val modes = listOf(ThemeMode.Light, ThemeMode.Dark)
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                 modes.forEachIndexed { i, m ->
                     SegmentedButton(
-                        selected = mode == m,
+                        selected = shown == m,
                         onClick = { onMode(m) },
                         shape = SegmentedButtonDefaults.itemShape(i, modes.size),
                         icon = {},
@@ -125,37 +132,14 @@ fun AppearanceScreen(
             }
             Spacer(Modifier.height(Space.s))
             Text(
-                when (mode) {
-                    ThemeMode.System -> "White by day, black when your phone switches to dark mode."
-                    ThemeMode.Light -> "Always white."
-                    ThemeMode.Dark -> "Always true black: easiest on the eyes at night, and on OLED screens."
-                },
+                if (shown == ThemeMode.Dark) "True black, with gold." else "White, with wine and gold.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
             Spacer(Modifier.height(Space.xl))
-            SectionHeading("Accent")
-            ColourSwatches(tone, dark, false, onTone)
-            Spacer(Modifier.height(Space.m))
-            // The accent's name in the serif's italic, in the accent itself, then a line about it.
-            Text(
-                tone.label,
-                style = LedgerType.title.copy(fontSize = 24.sp, fontStyle = FontStyle.Italic),
-                color = MaterialTheme.colorScheme.secondary,
-            )
-            Text(tone.blurb, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-
-            Spacer(Modifier.height(Space.xl))
-            SectionHeading("Widgets")
-            WidgetStyles(widgetStyle, onWidgetStyle)
-            Spacer(Modifier.height(Space.s))
-            Text(
-                "Match app follows the mode and accent above. Each widget can also have its own: " +
-                    "long-press it on your home screen and choose its settings.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            SectionHeading("Widget transparency")
+            WidgetTransparency(widgetTransparency, dark, onWidgetTransparency)
             Spacer(Modifier.height(Space.xxl))
         }
     }
@@ -217,62 +201,55 @@ private fun MockPhone(tone: Tone, dark: Boolean, black: Boolean, screen: @Compos
     }
 }
 
-/** The accents as round swatches, each filled with its colour as it shows in the current mode. */
-@OptIn(ExperimentalLayoutApi::class)
+/**
+ * How see-through the widgets' background is, 0 to 100 percent in steps of 10, with a small
+ * preview over a stand-in for the wallpaper. Placed widgets redraw when you let go.
+ */
 @Composable
-private fun ColourSwatches(current: Tone, dark: Boolean, black: Boolean, onPick: (Tone) -> Unit) {
-    // All eight on one line on a phone; they wrap only on very narrow screens.
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Tone.entries.forEach { tone ->
-            val t = if (black) tone.black else if (dark) tone.dark else tone.light
-            val selected = tone == current
-            val ring by animateColorAsState(
-                if (selected) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.outlineVariant,
-                label = "ring",
-            )
-            Box(
-                Modifier
-                    .size(32.dp)
-                    .clip(CircleShape)
-                    .border(if (selected) 2.dp else 1.dp, ring, CircleShape)
-                    .padding(if (selected) 4.dp else 0.dp)
-                    .clip(CircleShape)
-                    .background(Color(t.brand))
-                    .clickable(role = Role.RadioButton) { onPick(tone) }
-                    .semantics {
-                        contentDescription = "${tone.label}. ${tone.blurb}"
-                        this.selected = selected
-                    },
-                contentAlignment = Alignment.Center,
-            ) {
-                // A small dot of the page inside, so Mono reads as a ring on either page.
-                if (selected) Box(Modifier.size(8.dp).background(Color(t.page), CircleShape))
-            }
-        }
-    }
-}
-
-/** The widgets' background, by the same names the widgets' own settings use. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun WidgetStyles(current: WidgetStyle, onPick: (WidgetStyle) -> Unit) {
+private fun WidgetTransparency(percent: Int, dark: Boolean, onChange: (Int) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
-        WidgetStyle.entries.forEach { style ->
-            FilterChip(
-                selected = style == current,
-                onClick = {
-                    onPick(style)
-                    // Redraw placed widgets now rather than at their next update.
-                    scope.launch { runCatching { LedgerWidget.refresh(context) } }
-                },
-                label = { Text(style.label) },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                ),
-            )
+    val colors = MaterialTheme.colorScheme
+    var value by remember(percent) { mutableFloatStateOf(percent.toFloat()) }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Slider(
+            value = value,
+            onValueChange = { value = it },
+            onValueChangeFinished = {
+                onChange(value.roundToInt())
+                scope.launch { runCatching { LedgerWidget.refresh(context) } }
+            },
+            valueRange = 0f..100f,
+            steps = 9,
+            colors = SliderDefaults.colors(
+                thumbColor = colors.primary,
+                activeTrackColor = colors.primary,
+                inactiveTrackColor = colors.outlineVariant,
+            ),
+            modifier = Modifier.weight(1f).semantics { contentDescription = "Widget transparency" },
+        )
+        Spacer(Modifier.width(Space.m))
+        Text("${value.roundToInt()} %", style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+    }
+    Spacer(Modifier.height(Space.s))
+    val wallpaper = if (dark) listOf(Color(0xFF3A3F46), Color(0xFF1B1D21)) else listOf(Color(0xFFC9CDD3), Color(0xFF9EA4AD))
+    Box(
+        Modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(24.dp))
+            .background(Brush.linearGradient(wallpaper)).padding(14.dp),
+    ) {
+        Row(
+            Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp))
+                .background(colors.background.copy(alpha = 1f - value / 100f)).padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("Drink less", style = MaterialTheme.typography.titleSmall, color = colors.onBackground)
+                Spacer(Modifier.height(6.dp))
+                Box(Modifier.fillMaxWidth(0.8f).height(2.dp).background(colors.outlineVariant)) {
+                    Box(Modifier.fillMaxWidth(0.85f).height(2.dp).background(colors.primary))
+                }
+            }
+            Text("64", style = LedgerType.title.copy(fontSize = 34.sp), color = colors.onBackground)
         }
     }
 }

@@ -487,8 +487,8 @@ private fun LedgerRow(goal: Goal, today: LocalDate, onClick: () -> Unit, onLongC
                     // Kept to what changes how to read the row; the progress verdict lives on the goal's page.
                     if (goal.hasSchedule) {
                         Text(
-                            scheduleText(goal.schedule).uppercase(),
-                            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.4.sp),
+                            scheduleText(goal.schedule),
+                            style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(bottom = 2.dp),
                         )

@@ -2,7 +2,11 @@
 title: Stagira
 tagline: The Habit Ledger
 url: "https://stagira.toolcrate.cc"
-description: A quiet ledger of the days you keep.
+description: A quiet habit tracker for Android.
+repo: "https://github.com/admintoolcrate/Stagira"
+footer_blurb: Count the days you keep. Free, private, no ads, no accounts.
+og_alt: "Stagira: Count the days you keep. A habit tracker for Android."
+credits: "Quotations from Aristotle, <i>Nicomachean Ethics</i>, tr. H. Rackham, via the Perseus Digital Library (CC BY-SA 4.0)."
 # Keeps the old privacy-policy address working (see redirect_from in the policy).
 plugins:
   - jekyll-redirect-from
@@ -13,6 +17,8 @@ exclude:
   - play-store/RELEASE.md
   - play-store/data-safety.md
   - play-store/store-listing.md
+  - family-look.md
+  - intents.md
 # Every page uses the site's own layout, in the app's style.
 defaults:
   - scope:
@@ -21,22 +27,30 @@ defaults:
       layout: default
 # Set to the Ko-fi page to show a link in the footer.
 kofi: "https://ko-fi.com/toolcratetips"
-# The ToolCrate family, for the footer and the "family" section on the home page
-# (the same list as in Lyceum's, Telos's and Kairos's _config.yml).
+# Remembers the light/dark choice made with the toggle.
+# The app's cover colours (docs/family-look.md): the accent is the cloth by day, the foil at night.
+cloth: "#2C1418"
+foil: "#DDB46C"
+theme_key: stagira-theme
+# The ToolCrate family, for the footer and the "family" section on the home page.
 family:
   - name: Stagira
     url: "https://stagira.toolcrate.cc"
     mark: stagira
-    line: A quiet habit tracker. Count the days you keep.
+    line: A habit tracker. Count the days you keep.
   - name: Lyceum
     url: "https://lyceum.toolcrate.cc"
     mark: lyceum
-    line: A daily reflection journal. One quiet page a day.
+    line: A daily journal. One quiet page a day.
   - name: Telos
     url: "https://telos.toolcrate.cc"
     mark: telos
-    line: A task manager and goal tracker. Tasks with a reason.
+    line: Tasks and goals. Tasks with a reason.
   - name: Kairos
     url: "https://kairos.toolcrate.cc"
     mark: kairos
-    line: A calm companion for urges and panic. Calm tools for hard moments.
+    line: Calm tools for urges and panic.
+  - name: Galene
+    url: "https://galene.toolcrate.cc"
+    mark: galene
+    line: A noise machine for focus and sleep.

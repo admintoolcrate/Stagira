@@ -62,88 +62,43 @@ import com.stagirite.ledger.MainActivity
 import com.stagirite.ledger.R
 import com.stagirite.ledger.data.Goal
 import com.stagirite.ledger.data.Milestones
-import com.stagirite.ledger.data.WidgetStyle
 import com.stagirite.ledger.data.ThemeMode
 import com.stagirite.ledger.ui.Tone
 import com.stagirite.ledger.data.sortGoals
 import java.time.LocalDate
 
-/** Colours for one widget style; day and night follow the phone's theme. */
+/**
+ * The widgets' colours (docs/family-look.md): the app theme's page colour, as see-through as the
+ * widget transparency slider in Appearance says, ink type, and Stagira's wine or gold for
+ * progress and milestones. Day and night follow the app's mode (the phone's, until one is chosen).
+ */
 internal class Palette(
     val background: ColorProvider?,
     val ink: ColorProvider,
     val muted: ColorProvider,
     val track: ColorProvider,
-    /** The muted gold the app and website keep for milestones. */
+    /** Stagira's own colour: wine by day, gold at night. */
     val accent: ColorProvider,
-    /** A drawn background (the Dusk gradient) in place of a flat colour. */
+    /** Kept for the layouts that can draw an image behind; the family look has none. */
     val image: Int? = null,
 )
 
-private val Gold = ColorProvider(day = Color(0xFFA4814F), night = Color(0xFFD0AE74))
-
-internal fun palette(style: WidgetStyle, tone: Tone = Tone.Default, mode: ThemeMode = ThemeMode.System): Palette {
-    // The app's colour, in the version its mode calls for, by day and by night.
+internal fun palette(transparencyPercent: Int, tone: Tone = Tone.Default, mode: ThemeMode = ThemeMode.System): Palette {
     val day = when (mode) { ThemeMode.Dark -> tone.dark; else -> tone.light }
     val night = when (mode) { ThemeMode.Light -> tone.light; else -> tone.dark }
     fun pair(d: Long, n: Long) = ColorProvider(day = Color(d), night = Color(n))
-    return when (style) {
-    WidgetStyle.Solid -> Palette(
-        background = pair(day.page, night.page),
+    val opacity = 1f - transparencyPercent.coerceIn(0, 100) / 100f
+    return Palette(
+        background = ColorProvider(day = Color(day.page).copy(alpha = opacity), night = Color(night.page).copy(alpha = opacity)),
         ink = pair(day.ink, night.ink),
         muted = pair(day.muted, night.muted),
         track = pair(day.hairline, night.hairline),
-        accent = pair(day.accent, night.accent),
+        accent = pair(day.brand, night.brand),
     )
-    WidgetStyle.Black -> Palette(
-        background = ColorProvider(day = Color.Black, night = Color.Black),
-        ink = ColorProvider(day = Color(tone.black.ink), night = Color(tone.black.ink)),
-        muted = ColorProvider(day = Color(tone.black.muted), night = Color(tone.black.muted)),
-        track = ColorProvider(day = Color(0xFF262626), night = Color(0xFF262626)),
-        accent = ColorProvider(day = Color(tone.black.accent), night = Color(tone.black.accent)),
-    )
-    WidgetStyle.Translucent -> Palette(
-        background = ColorProvider(day = Color(0xB8FCFBF8), night = Color(0xA6121214)),
-        ink = ColorProvider(day = Color(0xFF1F1D1A), night = Color(0xFFEFEBE4)),
-        muted = ColorProvider(day = Color(0xFF55514A), night = Color(0xFFB8B2A8)),
-        track = ColorProvider(day = Color(0x33000000), night = Color(0x40FFFFFF)),
-        accent = Gold,
-    )
-    // No card at all: white type, like the system clock, over the wallpaper.
-    WidgetStyle.Clear -> Palette(
-        background = null,
-        ink = ColorProvider(day = Color.White, night = Color.White),
-        muted = ColorProvider(day = Color(0xD9FFFFFF), night = Color(0xD9FFFFFF)),
-        track = ColorProvider(day = Color(0x4DFFFFFF), night = Color(0x4DFFFFFF)),
-        accent = ColorProvider(day = Color(0xFFF0D7A6), night = Color(0xFFF0D7A6)),
-    )
-    // The website's dusk panel, the same by day and night.
-    WidgetStyle.Dusk -> Palette(
-        background = null,
-        ink = ColorProvider(day = Color(0xFFF2EDE4), night = Color(0xFFF2EDE4)),
-        muted = ColorProvider(day = Color(0xB3F2EDE4), night = Color(0xB3F2EDE4)),
-        track = ColorProvider(day = Color(0x38F2EDE4), night = Color(0x38F2EDE4)),
-        accent = ColorProvider(day = Color(0xFFD0AE74), night = Color(0xFFD0AE74)),
-        image = R.drawable.widget_dusk,
-    )
-    // The morning twin: a pale sunrise with the app's dark ink.
-    WidgetStyle.Dawn -> Palette(
-        background = null,
-        ink = ColorProvider(day = Color(0xFF2A2622), night = Color(0xFF2A2622)),
-        muted = ColorProvider(day = Color(0xFF6E645A), night = Color(0xFF6E645A)),
-        track = ColorProvider(day = Color(0x2E2A2622), night = Color(0x2E2A2622)),
-        accent = ColorProvider(day = Color(0xFF94703F), night = Color(0xFF94703F)),
-        image = R.drawable.widget_dawn,
-    )
-    }
 }
 
-/** A widget's own style, kept in its Glance state; unset means "as the app's setting". */
+/** Left from when each widget could have its own background; cleared when a widget is set up again. */
 val WidgetStyleKey = stringPreferencesKey("style")
-
-/** The style a widget shows: its own choice if it has one, else the app-wide setting. */
-internal fun widgetStyle(own: String?, appWide: WidgetStyle): WidgetStyle =
-    own?.let { name -> WidgetStyle.entries.firstOrNull { it.name == name } } ?: appWide
 
 /** Intent extra: the goal to open when a row is tapped. */
 const val EXTRA_OPEN_GOAL = "open_goal"
@@ -173,8 +128,7 @@ class LedgerWidget : GlanceAppWidget() {
             val today = LocalDate.now()
             val locked = app.settings.widgetsLocked
             val goals = if (locked) emptyList() else sortGoals(app.store.goals, app.settings.sortOrder, today).take(6)
-            val style = widgetStyle(currentState(WidgetStyleKey), app.settings.widgetStyle)
-            WidgetContent(goals, iconsFor(context, goals), locked, today, palette(style, Tone.of(app.settings.palette), app.settings.theme))
+            WidgetContent(goals, iconsFor(context, goals), locked, today, palette(app.settings.widgetTransparency, Tone.of(app.settings.palette), app.settings.theme))
         }
     }
 

@@ -66,7 +66,7 @@ class QuoteWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val app = context.applicationContext as LedgerApplication
         provideContent {
-            val c = palette(widgetStyle(currentState(WidgetStyleKey), app.settings.widgetStyle), Tone.of(app.settings.palette), app.settings.theme)
+            val c = palette(app.settings.widgetTransparency, Tone.of(app.settings.palette), app.settings.theme)
             Column(widgetRoot(c).clickable(actionStartActivity<MainActivity>())) {
                 QuoteContent(LocalDate.now(), c)
             }
@@ -138,7 +138,7 @@ private fun fitPassage(context: Context, pool: List<Quote>, widthPx: Int, height
     val sizes = (if (short) 15 downTo 12 else 22 downTo 14).map { it.toFloat() }
     var result: Fitted? = null
     search@ for (quote in pool) {
-        val text = quote.text
+        val text = "\u201C${quote.text}\u201D"
         for (sp in sizes) {
             val paint = TextPaint(TextPaint.ANTI_ALIAS_FLAG).apply {
                 this.typeface = typeface

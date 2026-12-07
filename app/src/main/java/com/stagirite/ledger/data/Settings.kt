@@ -5,28 +5,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-/** White or black pages: Auto follows the phone's dark mode. */
-enum class ThemeMode(val label: String) { System("Auto"), Light("White"), Dark("Black") }
+/**
+ * White or black pages. `System` is only the starting value: until you choose, Stagira follows the
+ * phone. Appearance offers just Light and Dark.
+ */
+enum class ThemeMode(val label: String) { System("Auto"), Light("Light"), Dark("Dark") }
 
 enum class SortOrder(val label: String) {
     Added("As added"),
     LongestRun("Longest current run"),
     NextMilestone("Next milestone"),
     Name("Name"),
-}
-
-/** How the home-screen widget's background is drawn. */
-enum class WidgetStyle(val label: String) {
-    /** The app's own colour and mode (light, dark or black). */
-    Solid("Match app"),
-    Translucent("Glass"),
-    Clear("Clear"),
-    /** Soft peach, rose and lavender, with dark ink. */
-    Dawn("Dawn"),
-    /** The website's dusk gradient, with gold for milestones. */
-    Dusk("Dusk"),
-    /** True black with white ink. */
-    Black("Black"),
 }
 
 enum class LockDelay(val label: String, val millis: Long) {
@@ -212,12 +201,13 @@ class Settings(context: Context) {
     /** What the widgets go by: blank only when the app lock is on and they're set to hide. */
     val widgetsLocked: Boolean get() = appLock && hideWidgetsWhenLocked
 
-    var widgetStyle by mutableStateOf(enumOr(prefs.getString("widgetStyle", null), WidgetStyle.Solid))
+    /** How see-through the widgets' background is, 0 to 100 percent, in steps of 10. */
+    var widgetTransparency by mutableStateOf(prefs.getInt("widgetTransparency", 0).coerceIn(0, 100))
         private set
 
-    fun updateWidgetStyle(style: WidgetStyle) {
-        widgetStyle = style
-        prefs.edit().putString("widgetStyle", style.name).apply()
+    fun updateWidgetTransparency(percent: Int) {
+        widgetTransparency = percent.coerceIn(0, 100)
+        prefs.edit().putInt("widgetTransparency", widgetTransparency).apply()
     }
 
     var sortOrder by mutableStateOf(enumOr(prefs.getString("sortOrder", null), SortOrder.Added))

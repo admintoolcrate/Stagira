@@ -89,7 +89,6 @@ import com.stagirite.ledger.data.GoalStore
 import com.stagirite.ledger.data.LedgerCodec
 import com.stagirite.ledger.data.Settings
 import com.stagirite.ledger.data.ThemeMode
-import com.stagirite.ledger.data.WidgetStyle
 import com.stagirite.ledger.sync.SyncManager
 import com.stagirite.ledger.sync.SyncState
 import kotlinx.coroutines.launch
@@ -116,11 +115,10 @@ fun SettingsScreen(
         AppearanceScreen(
             mode = settings.theme,
             tone = Tone.of(settings.palette),
-            widgetStyle = settings.widgetStyle,
+            widgetTransparency = settings.widgetTransparency,
             goals = store.goals,
             onMode = { settings.updateTheme(it); redrawWidgets() },
-            onTone = { settings.updatePalette(it.name); redrawWidgets() },
-            onWidgetStyle = settings::updateWidgetStyle,
+            onWidgetTransparency = settings::updateWidgetTransparency,
             onBack = { appearance = false },
         )
         return
@@ -154,7 +152,7 @@ fun SettingsScreen(
                     Column(Modifier.weight(1f)) {
                         Text("Appearance", style = MaterialTheme.typography.titleSmall)
                         Text(
-                            "${tone.label} \u00B7 ${settings.theme.label} \u00B7 widgets: ${settings.widgetStyle.label}",
+                            "${if (settings.theme == com.stagirite.ledger.data.ThemeMode.System) "Follows the phone" else settings.theme.label} \u00B7 widgets ${settings.widgetTransparency} % see-through",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

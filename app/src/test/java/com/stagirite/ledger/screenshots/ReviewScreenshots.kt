@@ -75,9 +75,9 @@ class ReviewScreenshots {
     @Test fun r6_guide() = draw("r6-guide") { GuideScreen(onDone = {}, onCreate = {}) }
     @Test fun r9_appearance() = draw("r9-appearance") {
         com.stagirite.ledger.ui.AppearanceScreen(
-            com.stagirite.ledger.data.ThemeMode.System, com.stagirite.ledger.ui.Tone.Sage,
-            com.stagirite.ledger.data.WidgetStyle.Solid, s.goals,
-            onMode = {}, onTone = {}, onWidgetStyle = {}, onBack = {},
+            com.stagirite.ledger.data.ThemeMode.System, com.stagirite.ledger.ui.Tone.Stagira,
+            30, s.goals,
+            onMode = {}, onWidgetTransparency = {}, onBack = {},
         )
     }
     @Test fun r7_list_dark() = list(true, "r7-list-dark")
