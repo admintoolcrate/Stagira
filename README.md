@@ -203,12 +203,13 @@ client, and publish the consent screen.
 
 ## The family
 
-Stagira is one of four quiet, private Android apps from [ToolCrate](https://toolcrate.cc/other-crates.html),
+Stagira is one of five quiet, private Android apps from [ToolCrate](https://toolcrate.cc/other-crates.html),
 with the same look and the same promise: free, no ads, no accounts. The others:
 
-- [Lyceum](https://lyceum.toolcrate.cc), a daily reflection journal
-- [Telos](https://telos.toolcrate.cc), a task manager and goal tracker
+- [Lyceum](https://lyceum.toolcrate.cc), a daily journal
+- [Telos](https://telos.toolcrate.cc), tasks and goals
 - [Kairos](https://kairos.toolcrate.cc), calm tools for urges and panic
+- [Galene](https://galene.toolcrate.cc), a noise machine for focus and sleep
 
 ## Publishing
 
