@@ -28,6 +28,9 @@ defaults:
 # Set to the Ko-fi page to show a link in the footer.
 kofi: "https://ko-fi.com/toolcratetips"
 # Remembers the light/dark choice made with the toggle.
+# The app's cover colours (docs/family-look.md): the accent is the cloth by day, the foil at night.
+cloth: "#2C1418"
+foil: "#DDB46C"
 theme_key: stagira-theme
 # The ToolCrate family, for the footer and the "family" section on the home page.
 family:
