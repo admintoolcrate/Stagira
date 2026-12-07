@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import com.stagirite.ledger.ui.Tone
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +14,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
+import com.stagirite.ledger.ui.AccentRule
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -24,26 +24,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.activity.ComponentActivity
 import android.graphics.Canvas
 import android.os.Looper
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import org.robolectric.Shadows.shadowOf
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.text.withStyle
 import com.stagirite.ledger.data.Goal
 import com.stagirite.ledger.data.GoalKind
 import com.stagirite.ledger.data.SortOrder
-import com.stagirite.ledger.ui.DuskGradient
 import com.stagirite.ledger.ui.GoalDetailScreen
 import com.stagirite.ledger.ui.GoalListScreen
 import com.stagirite.ledger.ui.HomeNav
@@ -89,7 +81,7 @@ class StoreScreenshots {
     private val privacy = Samples.privacy
 
     @Test
-    fun s1_goals() = shoot("1-goals", "Count the days", "you keep.") {
+    fun s1_goals() = shoot("1-goals", "Count the days you keep.") {
         GoalListScreen(
             goals, today, SnackbarHostState(), privacy, emptyList(), SortOrder.Added,
             onSort = {}, onOpen = {}, onAdd = {}, onQuickSlip = { _, _ -> }, onQuickUrge = {},
@@ -99,7 +91,7 @@ class StoreScreenshots {
     }
 
     @Test
-    fun s2_goal() = shoot("2-goal", "Every day you hold to it", "adds to the count.") {
+    fun s2_goal() = shoot("2-goal", "Every day you hold to it adds to the count.") {
         GoalDetailScreen(
             drink, drink.title, today, privacy,
             onBack = {}, onEdit = {}, onSlip = {}, onRemoveSlip = {}, onMoveStart = {}, onArchive = {}, onDelete = {},
@@ -107,7 +99,7 @@ class StoreScreenshots {
     }
 
     @Test
-    fun s3_overview() = shoot("3-overview", "How it’s all going,", "at a glance.") {
+    fun s3_overview() = shoot("3-overview", "How it\u2019s all going, at a glance.") {
         OverviewDashboard(
             goals, today, onOpen = {}, onWeekly = {}, onSettings = {},
             bottomBar = { HomeNav(true) {} },
@@ -116,17 +108,17 @@ class StoreScreenshots {
     }
 
     @Test
-    fun s4_week() = shoot("4-week", "A weekly review,", "without the guilt.") {
+    fun s4_week() = shoot("4-week", "A weekly review, without the guilt.") {
         WeeklyReviewScreen(goals, today, onOpen = {}, onBack = {})
     }
 
     @Test
-    fun s5_year() = shoot("5-year", "Your year,", "in one card.") {
+    fun s5_year() = shoot("5-year", "Your year, in one card.") {
         YearReviewPage(goals, today, onDismiss = {})
     }
 
     @Test
-    fun s6_dark() = shoot("6-dark", "No ads, no account.", "Just your ledger.", dark = true) {
+    fun s6_dark() = shoot("6-dark", "No ads, no account, nothing to sell.", dark = true) {
         GoalListScreen(
             goals, today, SnackbarHostState(), privacy, emptyList(), SortOrder.LongestRun,
             onSort = {}, onOpen = {}, onAdd = {}, onQuickSlip = { _, _ -> }, onQuickUrge = {},
@@ -135,16 +127,15 @@ class StoreScreenshots {
         )
     }
 
-    /** Draws [screen] at phone size, framed under the caption, and saves it as a PNG. */
     @Test
-    fun s7_palettes() = shoot("7-palettes", "Black or white.", "Your accent colour.", framed = false) { Palettes() }
+    fun s7_day_and_night() = shoot("7-day-and-night", "Wine by day, gold at night.", framed = false) { DayAndNight() }
 
-    private fun shoot(name: String, caption: String, accent: String, dark: Boolean = false, framed: Boolean = true, screen: @Composable () -> Unit) {
+    private fun shoot(name: String, caption: String, dark: Boolean = false, framed: Boolean = true, screen: @Composable () -> Unit) {
         // Some screens keep a clock or an animation running, so they're never "idle": drive the
         // clock by hand and let entrance animations finish before taking the picture.
         compose.mainClock.autoAdvance = false
         compose.setContent {
-            LedgerTheme(dark) { Frame(caption, accent, dark, framed, screen) }
+            LedgerTheme(dark) { Frame(caption, framed, screen) }
         }
         compose.mainClock.advanceTimeBy(3_000)
         shadowOf(Looper.getMainLooper()).idle()
@@ -158,32 +149,27 @@ class StoreScreenshots {
     }
 }
 
-/** The website's look: warm paper (or dusk, in dark), the caption in EB Garamond with a gold italic turn. */
+/**
+ * The family look: the app's own page (white, or true black), the caption in EB Garamond in
+ * ink, one colour, with the accent line under it, then the screen in a thin frame.
+ */
 @Composable
-private fun Frame(caption: String, accent: String, dark: Boolean, framed: Boolean, screen: @Composable () -> Unit) {
-    val gold = MaterialTheme.colorScheme.tertiary
-    val background = if (dark) Brush.linearGradient(DuskGradient)
-    else MaterialTheme.colorScheme.let { c ->
-        // Washes of the palette's own tint, so the frame matches the app inside it.
-        Brush.verticalGradient(listOf(lerp(c.background, c.secondaryContainer, 0.7f), c.background, lerp(c.background, c.secondaryContainer, 0.45f)))
-    }
-    val ink = if (dark) Color(0xFFF2EDE4) else MaterialTheme.colorScheme.onBackground
+private fun Frame(caption: String, framed: Boolean, screen: @Composable () -> Unit) {
+    val c = MaterialTheme.colorScheme
     Column(
-        Modifier.fillMaxSize().background(background).padding(top = 34.dp),
+        Modifier.fillMaxSize().background(c.background).padding(top = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top,
     ) {
         Text(
-            buildAnnotatedString {
-                append(caption)
-                append("\n")
-                withStyle(SpanStyle(fontStyle = FontStyle.Italic, color = if (dark) Color(0xFFD0AE74) else gold)) { append(accent) }
-            },
-            style = LedgerType.name.copy(fontSize = 30.sp, lineHeight = 34.sp),
-            color = ink,
+            caption,
+            style = LedgerType.name.copy(fontSize = 28.sp, lineHeight = 33.sp),
+            color = c.onBackground,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 24.dp),
+            modifier = Modifier.padding(horizontal = 28.dp),
         )
+        Spacer(Modifier.height(14.dp))
+        AccentRule(Modifier.width(48.dp), strong = true)
         Spacer(Modifier.height(22.dp))
         if (!framed) {
             screen()
@@ -194,7 +180,7 @@ private fun Frame(caption: String, accent: String, dark: Boolean, framed: Boolea
             Modifier
                 .size(252.dp, 532.dp)
                 .clip(RoundedCornerShape(30.dp))
-                .border(1.dp, if (dark) Color(0x33F2EDE4) else Color(0x29786955), RoundedCornerShape(30.dp)),
+                .border(1.dp, c.outline, RoundedCornerShape(30.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Box(
@@ -206,56 +192,26 @@ private fun Frame(caption: String, accent: String, dark: Boolean, framed: Boolea
     }
 }
 
-/**
- * Five phones fanned out, each in its own palette, over a row of all eight swatches:
- * the Goals list, drawn for real in each palette.
- */
+/** The same goal's page by day and at night, side by side: the only two looks the app has. */
 @Composable
-private fun Palettes() {
-    // Light, dark and black: each phone a colour in one of the modes.
-    val shown = listOf(Triple(Tone.Stagira, false, false), Triple(Tone.Stagira, true, false), Triple(Tone.Stagira, false, false), Triple(Tone.Stagira, true, false), Triple(Tone.Stagira, false, false))
-    Box(Modifier.fillMaxWidth().height(360.dp)) {
-        shown.forEachIndexed { i, (tone, dark, black) ->
-            val angle = (i - 2) * 5f
+private fun DayAndNight() {
+    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        listOf(false, true).forEach { dark ->
             Box(
                 Modifier
-                    .offset(x = (18 + i * 46).dp, y = (20 + kotlin.math.abs(i - 2) * 14).dp)
-                    .graphicsLayer { rotationZ = angle }
-                    .size(140.dp, 296.dp)
-                    .clip(RoundedCornerShape(20.dp))
-                    .border(1.dp, Color(0x33000000), RoundedCornerShape(20.dp)),
+                    .size(160.dp, 338.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(22.dp)),
             ) {
-                Box(Modifier.requiredSize(360.dp, 760.dp).graphicsLayer { scaleX = 140f / 360f; scaleY = 140f / 360f }) {
-                    LedgerTheme(dark, tone, black) {
-                        GoalListScreen(
-                            Samples.goals, Samples.today, SnackbarHostState(), Samples.privacy, emptyList(), SortOrder.Added,
-                            onSort = {}, onOpen = {}, onAdd = {}, onQuickSlip = { _, _ -> }, onQuickUrge = {},
-                            onArchive = { _, _ -> }, onTitleLongPress = {}, onSettings = {}, onWeekly = {},
-                            bottomBar = { HomeNav(false) {} },
+                Box(Modifier.requiredSize(360.dp, 760.dp).graphicsLayer { scaleX = 160f / 360f; scaleY = 160f / 360f }) {
+                    LedgerTheme(dark, Tone.Stagira, dark) {
+                        GoalDetailScreen(
+                            Samples.drink, Samples.drink.title, Samples.today, Samples.privacy,
+                            onBack = {}, onEdit = {}, onSlip = {}, onRemoveSlip = {}, onMoveStart = {}, onArchive = {}, onDelete = {},
                         )
                     }
                 }
             }
         }
     }
-    Spacer(Modifier.height(18.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Tone.entries.forEach { tone ->
-            Box(
-                Modifier
-                    .size(28.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(Color(tone.light.brand))
-                    .border(1.dp, Color(0x33000000), RoundedCornerShape(14.dp)),
-            )
-        }
-    }
-    Spacer(Modifier.height(10.dp))
-    Text(
-        Tone.entries.joinToString(" \u00B7 ") { it.label },
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textAlign = TextAlign.Center,
-        modifier = Modifier.padding(horizontal = 24.dp),
-    )
 }
