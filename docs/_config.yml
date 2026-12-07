@@ -21,3 +21,22 @@ defaults:
       layout: default
 # Set to the Ko-fi page to show a link in the footer.
 kofi: "https://ko-fi.com/toolcratetips"
+# The ToolCrate family, for the footer and the "family" section on the home page
+# (the same list as in Lyceum's, Telos's and Kairos's _config.yml).
+family:
+  - name: Stagira
+    url: "https://stagira.toolcrate.cc"
+    mark: stagira
+    line: A quiet habit tracker. Count the days you keep.
+  - name: Lyceum
+    url: "https://lyceum.toolcrate.cc"
+    mark: lyceum
+    line: A daily reflection journal. One quiet page a day.
+  - name: Telos
+    url: "https://telos.toolcrate.cc"
+    mark: telos
+    line: A task manager and goal tracker. Tasks with a reason.
+  - name: Kairos
+    url: "https://kairos.toolcrate.cc"
+    mark: kairos
+    line: A calm companion for urges and panic. Calm tools for hard moments.

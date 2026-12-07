@@ -6,6 +6,8 @@ A minimal Android app (**Stagira** on your home screen) that does one thing: nam
 > "…one swallow does not make spring, nor does one fine day…"
 > — Aristotle, *Nicomachean Ethics* I.7, 1098a (tr. H. Rackham)
 
+Website: https://stagira.toolcrate.cc (source in `docs/`).
+
 ## Features
 
 - **Goals** — any number, counted from today or a past date, with an optional note on why each
@@ -201,6 +203,15 @@ added as a test user (step 3). Changes in Google Cloud can take a few minutes to
 
 For a Play Store release, sign with your own release key, add its SHA-1 as a second Android
 client, and publish the consent screen.
+
+## The family
+
+Stagira is one of four quiet, private Android apps from [ToolCrate](https://toolcrate.cc/other-crates.html),
+with the same look and the same promise: free, no ads, no accounts. The others:
+
+- [Lyceum](https://lyceum.toolcrate.cc), a daily reflection journal
+- [Telos](https://telos.toolcrate.cc), a task manager and goal tracker
+- [Kairos](https://kairos.toolcrate.cc), calm tools for urges and panic
 
 ## Publishing
 

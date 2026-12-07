@@ -77,6 +77,11 @@
           <a href="{{ '/privacy/' | relative_url }}">Privacy policy</a>
           <a href="{{ '/support/' | relative_url }}">Support us</a>
           <a href="mailto:admin.toolcrate@gmail.com">Contact</a>
+        </div>
+        <div>
+          <p class="foot-head">The family</p>
+          {%- for app in site.family %}{% unless app.name == site.title %}
+          <a href="{{ app.url }}">{{ app.name }}</a>{% endunless %}{% endfor %}
           <a href="https://toolcrate.cc">toolcrate.cc</a>
         </div>
       </nav>
