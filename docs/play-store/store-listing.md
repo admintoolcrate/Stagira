@@ -39,10 +39,10 @@ PRIVATE BY DESIGN
 • Private titles: show a cover name, and keep the real one behind a PIN
 
 FREE, ALL OF IT
-Every feature is free for everyone: unlimited goals, sync, all four widgets, all nine palettes, the progress card, year view and weekly review. No ads, no subscriptions, nothing to unlock.
+Every feature is free for everyone: unlimited goals, sync, all four widgets, the progress card, year view and weekly review. No ads, no subscriptions, nothing to unlock.
 
 CALM BY DESIGN
-Quiet colours, light and dark, no badges and no streak-shaming. Turn off the quotes, celebrations or vibration if you'd rather it say less.
+Wine and gold, light and dark, no badges and no streak-shaming. Turn off the quotes, celebrations or vibration if you'd rather it say less.
 
 Stagira is a personal tracker, not medical advice or treatment. If you're struggling with alcohol, drugs or gambling, please also reach out to a doctor or a local support service.
 
