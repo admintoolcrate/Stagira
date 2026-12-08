@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import com.stagirite.ledger.ui.AccentRule
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -176,8 +177,11 @@ private fun Frame(caption: String, framed: Boolean, screen: @Composable () -> Un
             return@Column
         }
         // The screen itself at a real phone size (360 × 760 dp), shown at 70%.
+        // A two-line caption leaves less room: keep the phone's top under the caption and let
+        // its foot run off the page, rather than squeezing it and cutting off its top.
         Box(
             Modifier
+                .wrapContentHeight(Alignment.Top, unbounded = true)
                 .size(252.dp, 532.dp)
                 .clip(RoundedCornerShape(30.dp))
                 .border(1.dp, c.outline, RoundedCornerShape(30.dp)),
