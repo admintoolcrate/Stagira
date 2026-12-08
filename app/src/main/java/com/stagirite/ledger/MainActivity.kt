@@ -29,6 +29,10 @@ import com.stagirite.ledger.ui.Tone
 import com.stagirite.ledger.ui.LocalUiPrefs
 import com.stagirite.ledger.ui.LockScreen
 import com.stagirite.ledger.ui.UiPrefs
+import com.stagirite.ledger.ui.CoverGate
+import com.stagirite.ledger.ui.StagiraCover
+import com.stagirite.ledger.ui.isLauncherStart
+import androidx.compose.material3.MaterialTheme
 import com.stagirite.ledger.widget.EXTRA_OPEN_GOAL
 import com.stagirite.ledger.feedback.CrashLog
 import com.stagirite.ledger.ui.CrashScreen
@@ -83,6 +87,7 @@ class MainActivity : FragmentActivity() {
             return
         }
         CrashLog.opening(this)
+        val launched = isLauncherStart(intent, savedInstanceState)
         setContent {
             // Two frames drawn means the app opened: a later crash is an ordinary one.
             LaunchedEffect(Unit) {
@@ -120,6 +125,7 @@ class MainActivity : FragmentActivity() {
             )
             CompositionLocalProvider(LocalUiPrefs provides prefs) {
                 LedgerTheme(dark, tone, black) {
+                  CoverGate(StagiraCover, launched, settings.coverAtStart, MaterialTheme.colorScheme.background) {
                     if (lock.locked) {
                         LockScreen(onUnlock = { unlock() })
                     } else {
@@ -133,6 +139,7 @@ class MainActivity : FragmentActivity() {
                             onQuickHandled = { quick = null },
                         )
                     }
+                  }
                 }
             }
         }

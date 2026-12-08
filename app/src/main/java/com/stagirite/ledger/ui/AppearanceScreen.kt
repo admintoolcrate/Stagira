@@ -83,8 +83,10 @@ fun AppearanceScreen(
     mode: ThemeMode,
     tone: Tone,
     widgetTransparency: Int,
+    coverAtStart: Boolean,
     goals: List<Goal>,
     onMode: (ThemeMode) -> Unit,
+    onCoverAtStart: (Boolean) -> Unit,
     onWidgetTransparency: (Int) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -136,6 +138,10 @@ fun AppearanceScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+
+            Spacer(Modifier.height(Space.xl))
+            SectionHeading("Cover")
+            SwitchRow("Cover on opening", "Open on Stagira's cover for a moment. Tap it to go straight in.", coverAtStart, onCoverAtStart)
 
             Spacer(Modifier.height(Space.xl))
             SectionHeading("Widget transparency")
