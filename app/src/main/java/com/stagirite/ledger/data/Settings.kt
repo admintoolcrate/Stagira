@@ -201,6 +201,15 @@ class Settings(context: Context) {
     /** What the widgets go by: blank only when the app lock is on and they're set to hide. */
     val widgetsLocked: Boolean get() = appLock && hideWidgetsWhenLocked
 
+    /** Open on Stagira's cover for a moment when started from the launcher. */
+    var coverAtStart by mutableStateOf(prefs.getBoolean("coverAtStart", true))
+        private set
+
+    fun updateCoverAtStart(on: Boolean) {
+        coverAtStart = on
+        prefs.edit().putBoolean("coverAtStart", on).apply()
+    }
+
     /** How see-through the widgets' background is, 0 to 100 percent, in steps of 10. */
     var widgetTransparency by mutableStateOf(prefs.getInt("widgetTransparency", 0).coerceIn(0, 100))
         private set

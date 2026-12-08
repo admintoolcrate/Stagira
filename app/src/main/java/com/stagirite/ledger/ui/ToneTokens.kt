@@ -11,9 +11,12 @@ internal fun white(brand: Long, tint: Long, onBrand: Long = 0xFFFFFFFF) = Tokens
     lowest = 0xFFFFFFFF, brand = brand, onBrand = onBrand,
 )
 
-/** Black mode: a true-black page and white ink, with the accent lightened to read on black. */
+/**
+ * Black mode: a true-black page, softer than day: a warm off-white ink and the foil mixed a fifth
+ * toward the cloth, so nothing glares (docs/family-look.md).
+ */
 internal fun black(brand: Long, tint: Long, onBrand: Long = 0xFF000000) = Tokens(
-    page = 0xFF000000, card = 0xFF0E0E0E, tint = tint, ink = 0xFFFFFFFF, muted = 0xFF9A9A9A,
-    accent = 0xFFD6B47A, line = 0xFF3A3A3A, hairline = 0xFF1C1C1C, raised = 0xFF171717, high = 0xFF121212,
+    page = 0xFF000000, card = 0xFF0E0E0D, tint = tint, ink = 0xFFEBE8E3, muted = 0xFF8F8C87,
+    accent = 0xFFB9945B, line = 0xFF363532, hairline = 0xFF1D1C1A, raised = 0xFF171717, high = 0xFF121212,
     lowest = 0xFF000000, brand = brand, onBrand = onBrand,
 )

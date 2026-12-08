@@ -116,8 +116,10 @@ fun SettingsScreen(
             mode = settings.theme,
             tone = Tone.of(settings.palette),
             widgetTransparency = settings.widgetTransparency,
+            coverAtStart = settings.coverAtStart,
             goals = store.goals,
             onMode = { settings.updateTheme(it); redrawWidgets() },
+            onCoverAtStart = settings::updateCoverAtStart,
             onWidgetTransparency = settings::updateWidgetTransparency,
             onBack = { appearance = false },
         )

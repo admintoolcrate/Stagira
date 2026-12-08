@@ -82,6 +82,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -182,7 +183,7 @@ fun GoalListScreen(
 ) {
     var adding by rememberSaveable { mutableStateOf(false) }
     // The title starts large and tucks into a slim bar as the list scrolls.
-    val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scroll = TopAppBarDefaults.pinnedScrollBehavior()
     var menu by remember { mutableStateOf(false) }
     var showArchived by rememberSaveable { mutableStateOf(false) }
     var actionsFor by rememberSaveable { mutableStateOf<String?>(null) }
@@ -201,22 +202,15 @@ fun GoalListScreen(
     Scaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
-            LargeTopAppBar(
-                title = {
-                    // Long-pressing the name shows or hides private titles.
-                    // The subtitle shows only while the bar is open; collapsed, it's just the name.
-                    val open = 1f - scroll.state.collapsedFraction
-                    Wordmark(
-                        large = open > 0.5f,
-                        subtitleAlpha = ((open - 0.5f) * 2f).coerceIn(0f, 1f),
-                        modifier = Modifier
-                            .pointerInput(Unit) { detectTapGestures(onLongPress = { onTitleLongPress() }) }
-                            // Screen readers can't long-press a title, so offer it as an action.
-                            .semantics { onLongClick(label = "Show or hide private titles") { onTitleLongPress(); true } },
-                    )
-                },
-                scrollBehavior = scroll,
-                actions = {
+            // The goals open under Stagira's cover, a slim band of its cloth behind the status bar
+            // (docs/family-look.md, "The cover"). Long-pressing the name shows or hides private titles.
+            CoverBand(
+                StagiraCover,
+                Modifier
+                    .pointerInput(Unit) { detectTapGestures(onLongPress = { onTitleLongPress() }) }
+                    // Screen readers can't long-press a title, so offer it as an action.
+                    .semantics { onLongClick(label = "Show or hide private titles") { onTitleLongPress(); true } },
+            ) {
                     IconButton(onClick = onSettings) {
                         Icon(Icons.Outlined.Settings, contentDescription = "Settings")
                     }
@@ -226,7 +220,7 @@ fun GoalListScreen(
                         }
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                             Text(
-                                "SORT BY",
+                                "Sort by",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -245,12 +239,7 @@ fun GoalListScreen(
                             }
                         }
                     }
-                },
-                colors = TopAppBarDefaults.largeTopAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
-                    scrolledContainerColor = MaterialTheme.colorScheme.background,
-                ),
-            )
+            }
         },
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = bottomBar,

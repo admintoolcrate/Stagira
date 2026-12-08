@@ -44,7 +44,7 @@ enum class Tone(val label: String, val blurb: String, val light: Tokens, val dar
     Stagira(
         "Wine and gold", "Wine by day, gold at night.",
         white(brand = 0xFF2C1418, tint = 0xFFF3E5CC, onBrand = 0xFFDDB46C),
-        black(brand = 0xFFDDB46C, tint = 0xFF2C1418, onBrand = 0xFF2C1418),
+        black(brand = 0xFFB9945B, tint = 0xFF2C1418, onBrand = 0xFF2C1418),
     ),
     ;
 

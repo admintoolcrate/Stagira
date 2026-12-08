@@ -76,8 +76,8 @@ class ReviewScreenshots {
     @Test fun r9_appearance() = draw("r9-appearance") {
         com.stagirite.ledger.ui.AppearanceScreen(
             com.stagirite.ledger.data.ThemeMode.System, com.stagirite.ledger.ui.Tone.Stagira,
-            30, s.goals,
-            onMode = {}, onWidgetTransparency = {}, onBack = {},
+            30, true, s.goals,
+            onMode = {}, onCoverAtStart = {}, onWidgetTransparency = {}, onBack = {},
         )
     }
     @Test fun r7_list_dark() = list(true, "r7-list-dark")
