@@ -64,7 +64,7 @@ fun CrashScreen(trace: String, canRetry: Boolean, onRetry: () -> Unit) {
                     Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                        .background(Color(0xFFF2F2F2))
+                        .background(Color(0xFFF7F7F6))
                         .verticalScroll(rememberScrollState())
                         .horizontalScroll(rememberScrollState())
                         .padding(12.dp),

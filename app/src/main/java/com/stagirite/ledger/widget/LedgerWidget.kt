@@ -222,12 +222,8 @@ internal val SHORT = 100.dp
 
 @Composable
 internal fun Header(c: Palette) {
-    // As on the website: a small gold mark before the spaced capitals.
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("\u25CF", style = TextStyle(color = c.accent, fontSize = 7.sp))
-        Spacer(GlanceModifier.width(5.dp))
-        Text("STAGIRA", style = TextStyle(color = c.muted, fontSize = 11.sp, fontWeight = FontWeight.Bold))
-    }
+    // The app's name in plain words, not spaced capitals (docs/family-look.md).
+    Text("Stagira", style = TextStyle(color = c.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium))
 }
 
 private val serifCache = HashMap<String, Bitmap>()

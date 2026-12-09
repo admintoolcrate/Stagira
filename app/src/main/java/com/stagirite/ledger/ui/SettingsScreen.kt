@@ -5,6 +5,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import com.stagirite.ledger.R
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Box
@@ -127,15 +130,18 @@ fun SettingsScreen(
     }
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("Settings", style = LedgerType.title) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                },
-                colors = plainTopBarColors(),
-            )
+            Column {
+                TopAppBar(
+                    title = { Text("Settings", style = LedgerType.title) },
+                    navigationIcon = {
+                        IconButton(onClick = onBack) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        }
+                    },
+                    colors = plainTopBarColors(),
+                )
+                TitleRule()
+            }
         },
     ) { padding ->
         Column(
@@ -145,14 +151,15 @@ fun SettingsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp),
         ) {
-            // Appearance has its own page: one tidy row here, with a glimpse of the colour.
+            // The family's order (docs/family-look.md): Appearance, the app's own, Reminders,
+            // Privacy, Your data, About. Appearance has its own page: one row here.
             Spacer(Modifier.height(Space.xxl))
-            SectionHeading("Look & feel")
+            SectionHeading("Appearance")
             val tone = Tone.of(settings.palette)
             LedgerCard(onClick = { appearance = true }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Appearance", style = MaterialTheme.typography.titleSmall)
+                        Text("Theme, cover and widgets", style = MaterialTheme.typography.titleMedium)
                         Text(
                             "${if (settings.theme == com.stagirite.ledger.data.ThemeMode.System) "Follows the phone" else settings.theme.label} \u00B7 widgets ${settings.widgetTransparency} % see-through",
                             style = MaterialTheme.typography.bodySmall,
@@ -168,9 +175,21 @@ fun SettingsScreen(
                 }
             }
 
-            Section("Personalise") { PersonaliseSection(settings) }
+            Section("Personalise", group = "Your ledger") { PersonaliseSection(settings) }
 
-            Section("Lock and privacy", group = "Privacy & security") {
+            Section("Daily and weekly", group = "Reminders") {
+                ReminderSection(settings, lock)
+                Spacer(Modifier.height(16.dp))
+                WeeklySection(settings, lock)
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    "For a reminder about one goal, open the goal and tap “Add a reminder”.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
+            Section("Lock and privacy", group = "Privacy") {
                 LockSection(settings, lock)
                 Spacer(Modifier.height(Space.l))
                 SwitchRow(
@@ -192,14 +211,15 @@ fun SettingsScreen(
                 }
                 Spacer(Modifier.height(12.dp))
                 Note(
-                    "No analytics, no ads, and no accounts or servers of ours. " + when {
+                    // The family's words for privacy (docs/family-look.md, "Voice").
+                    "No ads, no accounts, no analytics. " + when {
                         sync.state == SyncState.Off ->
-                            "Your ledger is kept only on this phone. Nothing leaves it unless you turn on sync."
+                            "Everything stays on your phone. Nothing leaves it unless you turn on sync."
                         sync.encrypted ->
-                            "Your ledger is kept on this phone and synced to your Google Drive" +
+                            "Everything stays on your phone, with a copy in your own Google Drive" +
                                 (sync.email?.let { " ($it)" } ?: "") + ", encrypted with your passphrase."
                         else ->
-                            "Your ledger is kept on this phone and synced to your Google Drive" +
+                            "Everything stays on your phone, with a copy in your own Google Drive" +
                                 (sync.email?.let { " ($it)" } ?: "") + ". Add a passphrase under Sync to encrypt it."
                     },
                 )
@@ -207,27 +227,17 @@ fun SettingsScreen(
 
             Section("Private titles") { PrivateTitlesSection(privateTitles) }
 
-            Section("Daily and weekly", group = "Reminders") {
-                ReminderSection(settings, lock)
-                Spacer(Modifier.height(16.dp))
-                WeeklySection(settings, lock)
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    "For a reminder about one goal, open the goal and tap “Add a reminder”.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-
             Section("Sync", group = "Your data") { SyncSection(sync, lock) }
 
             Section("Backup and export") { DataSection(store, settings, sync, lock) }
 
-            Section("Free, with no ads", group = "Support Stagira") { SupportNote(lock) }
+            Section("Stagira", group = "About") { AboutSection(onShowGuide) }
 
-            Section("Help & feedback", group = "Help & about") { FeedbackSection(lock) }
+            Section("Help & feedback") { FeedbackSection(lock) }
 
-            Section("About") { AboutSection(onShowGuide) }
+            Section("Free, with no ads") { SupportNote(lock) }
+
+            Section("The family") { FamilySection() }
 
             Spacer(Modifier.height(40.dp))
         }
@@ -496,8 +506,8 @@ private fun SettingRow(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge)
-            Note(detail)
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.width(12.dp))
         TextButton(onClick = onClick, enabled = enabled) { Text(action) }
@@ -514,8 +524,8 @@ internal fun SwitchRow(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge)
-            Note(detail)
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.width(12.dp))
         Switch(checked = checked, onCheckedChange = onChange, enabled = enabled)
@@ -759,6 +769,40 @@ private fun PersonaliseSection(settings: Settings) {
     rows.forEachIndexed { i, (title, detail, state) ->
         SwitchRow(title = title, detail = detail, checked = state.first, onChange = state.second)
         if (i < rows.lastIndex) Spacer(Modifier.height(12.dp))
+    }
+}
+
+/** The other four ToolCrate apps (docs/family-look.md, docs/_config.yml), each with its mark and one line. */
+private val family = listOf(
+    Triple("Lyceum", "A daily journal. One quiet page a day.", R.drawable.ic_family_lyceum) to "https://lyceum.toolcrate.cc",
+    Triple("Telos", "Tasks and goals. Tasks with a reason.", R.drawable.ic_family_telos) to "https://telos.toolcrate.cc",
+    Triple("Kairos", "Calm tools for urges and panic.", R.drawable.ic_family_kairos) to "https://kairos.toolcrate.cc",
+    Triple("Galene", "A noise machine for focus and sleep.", R.drawable.ic_family_galene) to "https://galene.toolcrate.cc",
+)
+
+@Composable
+private fun FamilySection() {
+    val context = LocalContext.current
+    Note("Stagira is one of five quiet, private apps by ToolCrate, all free, with no ads and no accounts.")
+    family.forEachIndexed { i, (app, url) ->
+        val (name, line, mark) = app
+        if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClickLabel = "Open $name's website") {
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+                }
+                .padding(vertical = Space.m),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Image(painterResource(mark), contentDescription = null, modifier = Modifier.size(40.dp).clip(RoundedCornerShape(10.dp)))
+            Spacer(Modifier.width(Space.m))
+            Column {
+                Text(name, style = MaterialTheme.typography.titleMedium)
+                Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
     }
 }
 

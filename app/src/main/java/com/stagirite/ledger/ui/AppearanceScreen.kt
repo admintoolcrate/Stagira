@@ -3,7 +3,6 @@ package com.stagirite.ledger.ui
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.runtime.setValue
 import kotlin.math.roundToInt
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.material3.SliderDefaults
@@ -92,13 +91,16 @@ fun AppearanceScreen(
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("Appearance", style = LedgerType.title) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
-                },
-                colors = plainTopBarColors(),
-            )
+            Column {
+                TopAppBar(
+                    title = { Text("Appearance", style = LedgerType.title) },
+                    navigationIcon = {
+                        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                    },
+                    colors = plainTopBarColors(),
+                )
+                TitleRule()
+            }
         },
     ) { padding ->
         Column(
@@ -238,10 +240,11 @@ private fun WidgetTransparency(percent: Int, dark: Boolean, onChange: (Int) -> U
         Text("${value.roundToInt()} %", style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
     }
     Spacer(Modifier.height(Space.s))
-    val wallpaper = if (dark) listOf(Color(0xFF3A3F46), Color(0xFF1B1D21)) else listOf(Color(0xFFC9CDD3), Color(0xFF9EA4AD))
+    // A plain stand-in for the wallpaper, so the see-through background shows.
+    val wallpaper = if (dark) Color(0xFF3A3F46) else Color(0xFFB4B9C0)
     Box(
         Modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(24.dp))
-            .background(Brush.linearGradient(wallpaper)).padding(14.dp),
+            .background(wallpaper).padding(14.dp),
     ) {
         Row(
             Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp))

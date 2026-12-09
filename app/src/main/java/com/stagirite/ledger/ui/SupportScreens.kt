@@ -16,7 +16,7 @@ import com.stagirite.ledger.security.AppLock
 private const val SITE_URL = "https://stagira.toolcrate.cc"
 
 /**
- * Settings → Support Stagira. The app is free, with no ads and nothing to buy. The link goes
+ * Settings → About → Free, with no ads. The app is free, with no ads and nothing to buy. The link goes
  * to the website's start page rather than straight to a donation page: Google Play doesn't
  * allow apps to point people to outside payments.
  */

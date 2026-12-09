@@ -51,13 +51,16 @@ fun WeeklyReviewScreen(goals: List<Goal>, today: LocalDate, onOpen: (Goal) -> Un
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("Weekly review", style = LedgerType.title) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
-                },
-                colors = plainTopBarColors(),
-            )
+            Column {
+                TopAppBar(
+                    title = { Text("Weekly review", style = LedgerType.title) },
+                    navigationIcon = {
+                        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                    },
+                    colors = plainTopBarColors(),
+                )
+                TitleRule()
+            }
         },
     ) { padding ->
         Column(

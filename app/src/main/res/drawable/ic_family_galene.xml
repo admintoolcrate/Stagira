@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Galene's mark, as on the family's websites (docs/assets/family). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp" android:height="40dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF0F0F0F" android:pathData="M27,0h54a27,27 0 0,1 27,27v54a27,27 0 0,1 -27,27h-54a27,27 0 0,1 -27,-27v-54a27,27 0 0,1 27,-27z"/>
+    <path android:strokeColor="#FFF2F2F0" android:strokeWidth="3.4" android:strokeLineCap="round" android:pathData="M45,44a9,9 0 1,0 18,0a9,9 0 1,0 -18,0"/>
+    <path android:strokeColor="#FFF2F2F0" android:strokeWidth="3.4" android:strokeLineCap="round" android:pathData="M31,62h46M45,71h18"/>
+</vector>

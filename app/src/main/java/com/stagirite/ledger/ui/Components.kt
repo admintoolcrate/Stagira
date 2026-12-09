@@ -161,6 +161,10 @@ fun AccentRule(modifier: Modifier = Modifier, strong: Boolean = false) =
         color = MaterialTheme.colorScheme.primary.copy(alpha = if (strong) 1f else 0.6f),
     )
 
+/** The accent line under a screen's title, across the page (docs/family-look.md, "Accent lines"). */
+@Composable
+fun TitleRule() = AccentRule(Modifier.fillMaxWidth())
+
 /** A number that rolls up or down to its new value. */
 @Composable
 fun RollingNumber(value: Long, style: TextStyle, modifier: Modifier = Modifier) {

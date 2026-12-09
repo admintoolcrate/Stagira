@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.sp
 /** The handful of colours the app is drawn with, in one mode. */
 data class Tokens(
     val page: Long, val card: Long, val tint: Long, val ink: Long, val muted: Long,
-    val accent: Long, val line: Long, val hairline: Long, val raised: Long, val high: Long, val lowest: Long,
+    val line: Long, val hairline: Long, val raised: Long, val high: Long, val lowest: Long,
     /** The accent colour itself: progress lines, tabs, the chosen things. */
     val brand: Long = ink,
     /** Text and icons on [brand]: the foil on the cloth, or the cloth on the foil. */
@@ -70,7 +70,8 @@ internal fun colorsFor(tone: Tone, dark: Boolean, black: Boolean = false) = (if 
         secondary = c(t.brand), onSecondary = c(t.onBrand),
         // The soft tint for selected and kept, a quieter stand-in for solid ink.
         secondaryContainer = c(t.tint), onSecondaryContainer = c(t.ink),
-        tertiary = c(t.accent), onTertiary = c(t.card),
+        // A milestone is the accent too: there is no third colour.
+        tertiary = c(t.brand), onTertiary = c(t.onBrand),
         background = c(t.page), onBackground = c(t.ink),
         surface = c(t.page), onSurface = c(t.ink),
         surfaceVariant = c(t.raised), onSurfaceVariant = c(t.muted),
@@ -83,7 +84,7 @@ internal fun colorsFor(tone: Tone, dark: Boolean, black: Boolean = false) = (if 
 }
 
 /** Stagira's cloth, as on its store graphics and website: a plain wine ground with gold, for the year card. */
-val DuskGradient = listOf(Color(0xFF2C1418), Color(0xFF2C1418))
+val Cloth = Color(0xFF2C1418)
 val OnDusk = Color(0xFFF3E4D8)
 val DuskGold = Color(0xFFDDB46C)
 
@@ -135,8 +136,6 @@ object LedgerType {
     val title = TextStyle(fontFamily = Garamond, fontSize = 30.sp, lineHeight = 34.sp)
     /** A headline figure in a summary: days kept, a week's tally. */
     val figure = TextStyle(fontFamily = Garamond, fontSize = 32.sp, lineHeight = 34.sp, fontFeatureSettings = FIGURES)
-    /** Quotation marks around a passage. */
-    val mark = TextStyle(fontFamily = Garamond, fontSize = 44.sp, lineHeight = 44.sp)
 }
 
 /**

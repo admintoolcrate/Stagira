@@ -48,7 +48,6 @@ import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.lifecycle.lifecycleScope
 import com.stagirite.ledger.LedgerApplication
 import com.stagirite.ledger.data.ThemeMode
-import com.stagirite.ledger.ui.DuskGradient
 import com.stagirite.ledger.ui.EmojiGlyph
 import com.stagirite.ledger.ui.LedgerTheme
 import com.stagirite.ledger.ui.Tone

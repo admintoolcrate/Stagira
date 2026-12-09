@@ -82,7 +82,7 @@ private fun ColumnScope.QuoteContent(today: LocalDate, c: Palette) {
     val short = size.height < SHORT
     // The space inside the card (see widgetRoot's padding), less the marks and the attribution.
     val width = size.width - if (short) 24.dp else 36.dp
-    val height = size.height - if (short) 16.dp else if (size.height < 150.dp) 32.dp + 22.dp else 32.dp + 66.dp
+    val height = size.height - if (short) 16.dp else if (size.height < 150.dp) 32.dp + 22.dp else 32.dp + 34.dp
     val fit = fitPassage(context, Quotes.widgetPool(today), (width.value * density).toInt(), (height.value * density).toInt(), short)
         ?: return
 
@@ -91,22 +91,17 @@ private fun ColumnScope.QuoteContent(today: LocalDate, c: Palette) {
         Box(GlanceModifier.fillMaxWidth().defaultWeight(), contentAlignment = Alignment.CenterStart) { Passage(fit, c, density) }
         return
     }
-    if (size.height >= 150.dp) {
-        SerifText("“", 34f, c.accent)
-        Spacer(GlanceModifier.height(8.dp))
-    }
     Passage(fit, c, density)
     Spacer(GlanceModifier.defaultWeight())
     Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(GlanceModifier.width(18.dp).height(1.dp).background(c.accent)) {}
         Spacer(GlanceModifier.width(8.dp))
         Column(GlanceModifier.defaultWeight()) {
-            Text("ARISTOTLE", style = TextStyle(color = c.ink, fontSize = 10.sp, fontWeight = FontWeight.Medium), maxLines = 1)
+            Text("Aristotle", style = TextStyle(color = c.ink, fontSize = 11.sp, fontWeight = FontWeight.Medium), maxLines = 1)
             if (size.height >= 150.dp) {
                 Text(fit.quote.work, style = TextStyle(color = c.muted, fontSize = 10.sp), maxLines = 1)
             }
         }
-        if (size.height >= 150.dp) SerifText("”", 34f, c.accent)
     }
 }
 
