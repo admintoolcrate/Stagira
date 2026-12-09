@@ -2,7 +2,8 @@
 
 The state of the app, the Play launch and what comes next, kept up to date at the end of each
 working chat so a new chat can pick up from here. Read `CLAUDE.md` and `docs/family-look.md`
-first; update this file before you finish.
+first, and `documentation/` for how the app and website are built; update this file before you
+finish.
 
 Last updated: 9 December 2026.
 
@@ -30,6 +31,20 @@ Last updated: 9 December 2026.
 - The design language is shared by Stagira, Lyceum, Telos, Kairos and Galene. The "Visual Style"
   chat pushes updates to branch `claude/intelligent-bohr-hgyu1x`. Merge it into `main` when it
   has new commits, before any UI, widget, store-graphic or website work.
+
+## Work in progress (3.21, not released yet)
+
+- Review of 3.20 against the family look (`documentation/reviews.md`): one accent colour (the
+  bronze third colour is gone), the + button flat in the accent, no spaced capitals on the year
+  card or widgets, no turning headline on the empty list, no giant quotation marks or gradients,
+  an accent line under screen titles, Settings in the family's order with The family under
+  About, and the family's row type.
+- Open questions for the owner, in `documentation/reviews.md`: emoji goal icons, Garamond in
+  widgets, the year card on the cloth, Settings in cards.
+- `documentation/` started: app, screens, design, website, building, reviews. Keep it current.
+- Next: bump `versionName` to 3.21, redraw the store screenshots (the + button and Settings
+  changed), check their captions, then release. Also look at the screens on a tablet and with
+  the largest font size.
 
 ## Building and releasing
 

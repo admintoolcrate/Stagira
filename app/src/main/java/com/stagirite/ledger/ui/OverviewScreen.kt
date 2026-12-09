@@ -79,13 +79,16 @@ fun OverviewDashboard(
     if (showingYear) YearReviewDialog(goals, today, onDismiss = { showingYear = false })
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("Overview", style = LedgerType.title) },
-                actions = {
-                    IconButton(onClick = onSettings) { Icon(Icons.Outlined.Settings, contentDescription = "Settings") }
-                },
-                colors = plainTopBarColors(),
-            )
+            Column {
+                TopAppBar(
+                    title = { Text("Overview", style = LedgerType.title) },
+                    actions = {
+                        IconButton(onClick = onSettings) { Icon(Icons.Outlined.Settings, contentDescription = "Settings") }
+                    },
+                    colors = plainTopBarColors(),
+                )
+                TitleRule()
+            }
         },
         bottomBar = bottomBar,
     ) { padding ->

@@ -6,6 +6,12 @@ no analytics. The app is `com.stagirite.ledger`; the website (stagira.toolcrate.
 ## Status
 - `status.md` holds where the app and the Play launch stand and what comes next. Read it at the start of a chat and update it before you finish.
 
+## Documentation
+- `documentation/` describes the app and the website part by part (start at
+  `documentation/README.md`). Keep it current: a change to a screen, setting, stored field,
+  widget or website page updates the matching page in the same commit, and every design review
+  adds an entry to `documentation/reviews.md`.
+
 ## Design language (ToolCrate family)
 - One design language covers this app **and its website**: `docs/family-look.md`, the same file in
   Stagira, Lyceum, Telos, Kairos and Galene. Read it before any UI, widget, store graphic or website

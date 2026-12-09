@@ -23,7 +23,7 @@ A minimal Android app (**Stagira** on your home screen) that does one thing: nam
   button for Vices; tall, the goal's week. Overview (free): this week, days kept and what's coming
   up. Goals: several goals with progress. Aristotle: a passage from the Ethics, a new one each day.
   All: counts set in EB Garamond, from one cell up, on the app's white or black at the
-  transparency set in Settings → Appearance, "Milestone today" in gold on the day. Private goals show their cover names;
+  transparency set in Settings → Appearance, "Milestone today" in the accent on the day (wine by day, gold at night). Private goals show their cover names;
   optionally hidden while locked.
 - **Tablets and landscape** — screens keep a readable width in the middle.
 - **Accessibility** — TalkBack labels throughout (including the private-titles action), large text

@@ -245,13 +245,11 @@ fun GoalListScreen(
         bottomBar = bottomBar,
         floatingActionButton = {
             // Tap for a new goal; hold for quick logging (a slip, an urge resisted, the weekly review).
-            // Round and warm, with a soft shadow: present without shouting.
+            // The accent, flat: the cloth with gold on it by day, gold with cloth at night. No shadow.
             Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                shadowElevation = 3.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                color = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(58.dp),
             ) {
                 Box(
@@ -429,15 +427,9 @@ private fun EmptyState(modifier: Modifier = Modifier) {
     ) {
         // Sits in the upper part of the page, under the title, rather than floating mid-screen.
         Spacer(Modifier.weight(0.35f))
-        // Set like the website's headline: the serif, with the turn of the line in gold italic.
-        val gold = MaterialTheme.colorScheme.tertiary
+        // One sentence in one colour (docs/family-look.md, "Plain, not a template").
         Text(
-            androidx.compose.ui.text.buildAnnotatedString {
-                append("Day one starts\n")
-                pushStyle(androidx.compose.ui.text.SpanStyle(fontStyle = FontStyle.Italic, color = gold))
-                append("when you name it.")
-                pop()
-            },
+            "Day one starts\nwhen you name it.",
             style = LedgerType.name.copy(fontSize = 34.sp, lineHeight = 38.sp).capped(),
         )
         Spacer(Modifier.height(12.dp))
@@ -715,33 +707,36 @@ fun GoalDetailScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(goal.title, style = LedgerType.title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-                        // Shown only while private titles are unlocked, so a cover name gives nothing away.
-                        if (goal.isPrivate && privacy.unlocked) {
-                            Icon(
-                                Icons.Outlined.Lock,
-                                contentDescription = "Private title",
-                                modifier = Modifier.padding(start = 8.dp).size(16.dp),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
+            Column {
+                TopAppBar(
+                    title = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(goal.title, style = LedgerType.title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                            // Shown only while private titles are unlocked, so a cover name gives nothing away.
+                            if (goal.isPrivate && privacy.unlocked) {
+                                Icon(
+                                    Icons.Outlined.Lock,
+                                    contentDescription = "Private title",
+                                    modifier = Modifier.padding(start = 8.dp).size(16.dp),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
-                    }
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                },
-                actions = {
-                    IconButton(onClick = { editing = true }) {
-                        Icon(Icons.Outlined.Edit, contentDescription = "Edit goal")
-                    }
-                },
-                colors = plainTopBarColors(),
-            )
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = onBack) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { editing = true }) {
+                            Icon(Icons.Outlined.Edit, contentDescription = "Edit goal")
+                        }
+                    },
+                    colors = plainTopBarColors(),
+                )
+                TitleRule()
+            }
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->

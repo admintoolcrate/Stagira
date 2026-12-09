@@ -39,7 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -168,12 +167,12 @@ internal fun YearCard(review: YearReview, showNames: Boolean, inProgress: Boolea
     Column(
         Modifier
             .fillMaxWidth()
-            .background(Brush.linearGradient(DuskGradient), RoundedCornerShape(28.dp))
+            .background(Cloth, RoundedCornerShape(28.dp))
             .padding(horizontal = 28.dp, vertical = 32.dp),
     ) {
         Text(
-            "STAGIRA · ${review.year}" + if (inProgress) " SO FAR" else "",
-            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.6.sp),
+            "Stagira, ${review.year}" + if (inProgress) " so far" else "",
+            style = MaterialTheme.typography.labelLarge,
             color = faint,
         )
         Spacer(Modifier.height(Space.l))
@@ -217,7 +216,7 @@ internal fun YearCard(review: YearReview, showNames: Boolean, inProgress: Boolea
     }
 }
 
-/** A figure on the dusk card, with its label beneath; milestones in gold. */
+/** A figure on the year card, with its label beneath; milestones in gold. */
 @Composable
 private fun DuskFigure(value: String, label: String, gold: Boolean = false) {
     Column(Modifier.padding(vertical = 10.dp)) {

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lyceum's mark, as on the family's websites (docs/assets/family). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp" android:height="40dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF0F0F0F" android:pathData="M27,0h54a27,27 0 0,1 27,27v54a27,27 0 0,1 -27,27h-54a27,27 0 0,1 -27,-27v-54a27,27 0 0,1 27,-27z"/>
+    <path android:strokeColor="#FFF2F2F0" android:strokeWidth="3.4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M54,44C47,39 39,38 32,39v29c7,-1 15,0 22,5 7,-5 15,-6 22,-5V39c-7,-1 -15,0 -22,5zM54,44v29"/>
+    <path android:strokeColor="#FFF2F2F0" android:strokeWidth="2.2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M38,47c4,-0.5 8,0 11,1.5M38,53c4,-0.5 8,0 11,1.5m10,-6c3,-1.5 7,-2 11,-1.5m-11,7.5c3,-1.5 7,-2 11,-1.5"/>
+</vector>
