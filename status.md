@@ -64,24 +64,23 @@ Last updated: 9 December 2026.
 - Data safety: only "Other user-generated content" (not health info). Tags: Self-help,
   Productivity, Lifestyle, Notebook.
 
-## Launch timeline
+## Launch steps
 
-The Todoist plan, from 19 November. If Google is slower, everything moves back by the same
-number of days.
+No dates: quality comes before timing. Production launches when the app is ready and the owner
+decides to deploy; until then, work goes into making it better. The steps, in order:
 
 - [x] Testers found; closed test set up and approved; testers opted in.
-- [ ] **9 Dec:** the 14 days with 12+ testers end. Check the count hasn't dropped below 12.
-- [ ] **10 Dec:** Dashboard → Apply for production access. Answers need: who tested, what
-      feedback came in, what changed (the family-look redesign, the cover, fixes), why it's
-      ready. Google's review can take up to about a week. **Draft answers are in
-      `docs/play-store/production-access.md`**: fill in the [bracketed] parts (tester count,
-      how they were found, what they said, expected installs) and paste them in.
-- [ ] **~17 Dec:** when approved, Production → Create release → latest version → rollout.
-      Then add a "Get it on Google Play" button to the website.
-- [ ] **18 Dec:** thank the testers and ask for a Play review.
-- [ ] **By mid-January 2027:** ask Play support to close the old developer account (ID
-      5402489378001804312; the $25 registration transaction ID is needed). Its app,
-      `com.stagirite.ledger`, was already deleted. It must be closed before February 2027.
+- [ ] Closed test: 12+ testers opted in for 14 days in a row (check the count in Play Console).
+- [ ] Dashboard → Apply for production access, when the owner chooses. Answers need: who
+      tested, what feedback came in, what changed, why it's ready. **Draft answers are in
+      `docs/play-store/production-access.md`**: fill in the [bracketed] parts and keep the
+      "what changed" answer in step with the latest version. Google's review can take about a week.
+- [ ] When approved and the owner says so: Production → Create release → latest version →
+      rollout. Then add a "Get it on Google Play" button to the website.
+- [ ] After launch: thank the testers and ask for a Play review.
+- [ ] Ask Play support to close the old developer account (ID 5402489378001804312; the $25
+      registration transaction ID is needed). Its app, `com.stagirite.ledger`, was already
+      deleted. The earlier plan noted it had to be closed before February 2027.
 
 ## Things to keep in mind
 

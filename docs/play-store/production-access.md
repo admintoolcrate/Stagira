@@ -1,7 +1,7 @@
 # Applying for production access
 
-Draft answers for Play Console → Dashboard → **Apply for production access**, to paste on
-10 December 2026 once the closed test's 14 days with 12 or more testers are over. Google asks
+Draft answers for Play Console → Dashboard → **Apply for production access**, to paste
+when you decide to apply, after the closed test's 14 days with 12 or more testers. Google asks
 about the closed test, the app and its readiness. Answers in [square brackets] are yours to fill in
 or correct: only you know who tested and what they said. Keep every answer true; Google reads
 them against the test's own numbers, and vague or copied answers are the usual reason for a refusal.
