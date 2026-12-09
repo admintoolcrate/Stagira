@@ -20,8 +20,8 @@ Last updated: 9 December 2026.
 
 ## Latest version
 
-- **3.21**: release build started 9 Dec from a chat; check it reached Internal testing, then
-  promote it to Closed testing. (3.20 was version code 1088.)
+- **3.21, version code 1090** (build run 90, 9 Dec): uploaded to Internal testing. Promote it to
+  Closed testing.
 - 3.19 and 3.20 brought in the ToolCrate family look, from the "Visual Style" chat:
   - wine cloth `#2C1418` and gold foil `#DDB46C` only (wine by day, gold at night);
   - Theme Light / Dark (the accent picker and widget styles are gone);
@@ -32,7 +32,7 @@ Last updated: 9 December 2026.
   chat pushes updates to branch `claude/intelligent-bohr-hgyu1x`. Merge it into `main` when it
   has new commits, before any UI, widget, store-graphic or website work.
 
-## 3.21 (built 9 Dec, release run started from a chat)
+## 3.21 (on Internal testing)
 
 - Review of 3.20 against the family look (`documentation/reviews.md`): one accent colour (the
   bronze third colour is gone), the + button flat in the accent, no spaced capitals on the year
