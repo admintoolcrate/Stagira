@@ -3,6 +3,9 @@
 Stagira is a private habit ledger for Android: count the days you keep. Free, no ads, no accounts,
 no analytics. The app is `com.stagirite.ledger`; the website (stagira.toolcrate.cc) is `docs/`.
 
+## Status
+- `status.md` holds where the app and the Play launch stand and what comes next. Read it at the start of a chat and update it before you finish.
+
 ## Design language (ToolCrate family)
 - One design language covers this app **and its website**: `docs/family-look.md`, the same file in
   Stagira, Lyceum, Telos, Kairos and Galene. Read it before any UI, widget, store graphic or website
