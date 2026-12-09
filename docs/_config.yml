@@ -17,6 +17,7 @@ exclude:
   - play-store/RELEASE.md
   - play-store/data-safety.md
   - play-store/store-listing.md
+  - play-store/production-access.md
   - family-look.md
   - intents.md
 # Every page uses the site's own layout, in the app's style.

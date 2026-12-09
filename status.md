@@ -73,7 +73,9 @@ number of days.
 - [ ] **9 Dec:** the 14 days with 12+ testers end. Check the count hasn't dropped below 12.
 - [ ] **10 Dec:** Dashboard → Apply for production access. Answers need: who tested, what
       feedback came in, what changed (the family-look redesign, the cover, fixes), why it's
-      ready. Google's review can take up to about a week.
+      ready. Google's review can take up to about a week. **Draft answers are in
+      `docs/play-store/production-access.md`**: fill in the [bracketed] parts (tester count,
+      how they were found, what they said, expected installs) and paste them in.
 - [ ] **~17 Dec:** when approved, Production → Create release → latest version → rollout.
       Then add a "Get it on Google Play" button to the website.
 - [ ] **18 Dec:** thank the testers and ask for a Play review.
