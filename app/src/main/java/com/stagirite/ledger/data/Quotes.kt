@@ -254,7 +254,7 @@ object Quotes {
             "II.3, 1104b",
         ),
         Quote(
-            "Still, even if happiness is not sent us from heaven, but is won by virtue and by some kind of " +
+            "Even if happiness is not sent us from heaven, but is won by virtue and by some kind of " +
                 "study or practice, it seems to be one of the most divine things that exist.",
             "I.9, 1099b",
         ),

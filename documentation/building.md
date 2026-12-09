@@ -13,7 +13,8 @@
   `ToneScreenshots`, `StartupCheck` (opens the real app with settings from earlier versions, so a
   startup crash like 3.16's is caught) and `Samples` (the made-up goals they use).
 - `python3 tools/verify_quotes.py`: checks every passage in `data/Quotes.kt` word for word
-  against Rackham's text from Perseus. Run it after touching a quotation.
+  against Rackham's text from Perseus, and that each is a whole sentence by the family rules
+  (the same check as Lyceum's). Run it after touching a quotation.
 - `python3 tools/family_graphics.py …`: draws the Play icon and feature graphic (see
   `docs/family-look.md`).
 

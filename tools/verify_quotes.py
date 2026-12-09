@@ -53,6 +53,31 @@ def sections(root):
     return out
 
 
+# Words that point back to text the reader can't see; a passage must not start with one
+# (docs/family-look.md, "Quotations"). The same list as Lyceum's checker.
+CONNECTIVES = ("and", "for", "hence", "similarly", "thus", "therefore", "also", "so", "still", "however",
+               "yet", "further", "moreover", "but", "then", "that", "this is why")
+
+
+def sentence_problems(t):
+    """The family's whole-sentence rules: a capital first, a full stop last, no leading connective,
+    "…" only in the middle, and no inverted commas of its own (the app adds them)."""
+    t = t.strip()
+    problems = []
+    if t.startswith("…") or t.endswith("…"):
+        problems.append('"…" only in the middle, never at the start or end')
+    if not t[:1].isupper():
+        problems.append("should start with a capital")
+    if t[-1:] not in (".", "?", "!"):
+        problems.append("should end with a full stop")
+    first = re.match(r"[A-Za-z']+(?: is why)?", t)
+    if first and first.group().lower() in CONNECTIVES:
+        problems.append(f'starts with the connective "{first.group()}"; leave it off')
+    if t[:1] in "\"'“‘" or t[-1:] in "\"'”’":
+        problems.append("stored without its inverted commas; the app adds them")
+    return problems
+
+
 def find_pieces(haystack, pieces):
     """Where the first piece starts, if every piece is found in order; the first letter of a
     piece may differ in case (a passage that starts part way into a sentence is capitalised)."""
@@ -78,7 +103,13 @@ def main():
     for parts, ref in quotes:
         raw = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', parts))
         # Read the string as Kotlin will: decode \uXXXX escapes.
-        text = re.sub(r"\\u([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), raw).strip("…")
+        decoded = re.sub(r"\\u([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), raw)
+        shape = sentence_problems(decoded.replace('\\"', '"'))
+        if shape:
+            failures += 1
+            print(f"FAIL  {ref}: not a whole sentence ({'; '.join(shape)}): {decoded[:60]}")
+            continue
+        text = decoded.strip("…")
         # A passage may start part way into a sentence (its first letter then capitalised), stop
         # early (ending on a full stop), and leave words out in the middle ("…"). Each piece must
         # appear word for word, in order, in one section.

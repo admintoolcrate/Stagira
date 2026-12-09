@@ -127,7 +127,9 @@ are checked and nothing is returned without the person's tap.
 71 passages from Aristotle's *Nicomachean Ethics* in Rackham's translation, in `data/Quotes.kt`,
 each cited by book, chapter and Bekker page. They appear when you try again after a slip, at
 milestones, on an empty page, in the guide and in the Aristotle widget. `tools/verify_quotes.py`
-checks every one word for word against the Perseus text, and CI runs it. The rules are in
+checks every one word for word against the Perseus text, and that it reads as a whole sentence
+(a capital first, a full stop last, no leading connective such as "Still" or "For", "…" only in
+the middle); CI runs it. The rules are in
 `docs/family-look.md` under Quotations.
 
 ## Play and GitHub builds

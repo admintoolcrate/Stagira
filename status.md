@@ -100,7 +100,8 @@ decides to deploy; until then, work goes into making it better. The steps, in or
 ## Things to keep in mind
 
 - Quotes: 71 passages from the Nicomachean Ethics (Rackham) in `data/Quotes.kt`; run
-  `tools/verify_quotes.py` after any change to them. They are whole sentences in inverted commas.
+  `tools/verify_quotes.py` after any change to them. They are whole sentences in inverted commas,
+  and the checker now enforces that (it caught one passage opening with "Still,", fixed 9 December).
 - Safe mode: `CrashLog` catches a startup crash and shows `CrashScreen` with the trace instead
   of closing (after the 3.16 startup crash from Tone's load order; see `ui/ToneTokens.kt`).
   Release builds keep line numbers (`-dontobfuscate`) so traces are readable.
