@@ -20,8 +20,8 @@ Last updated: 9 December 2026.
 
 ## Latest version
 
-- **3.20, version code 1088** (build run 88): on Internal testing. Promote it to Closed testing
-  if not done yet.
+- **3.21**: release build started 9 Dec from a chat; check it reached Internal testing, then
+  promote it to Closed testing. (3.20 was version code 1088.)
 - 3.19 and 3.20 brought in the ToolCrate family look, from the "Visual Style" chat:
   - wine cloth `#2C1418` and gold foil `#DDB46C` only (wine by day, gold at night);
   - Theme Light / Dark (the accent picker and widget styles are gone);
@@ -32,19 +32,20 @@ Last updated: 9 December 2026.
   chat pushes updates to branch `claude/intelligent-bohr-hgyu1x`. Merge it into `main` when it
   has new commits, before any UI, widget, store-graphic or website work.
 
-## Work in progress (3.21, not released yet)
+## 3.21 (built 9 Dec, release run started from a chat)
 
 - Review of 3.20 against the family look (`documentation/reviews.md`): one accent colour (the
   bronze third colour is gone), the + button flat in the accent, no spaced capitals on the year
   card or widgets, no turning headline on the empty list, no giant quotation marks or gradients,
   an accent line under screen titles, Settings in the family's order with The family under
-  About, and the family's row type.
+  About, the family's row type and privacy wording.
+- Store screenshots redrawn on 9 Dec for 3.21 (the + button and title lines). **Upload all 7 to
+  Play**, replacing the old ones. The website's first slide caption no longer promises a passage.
 - Open questions for the owner, in `documentation/reviews.md`: emoji goal icons, Garamond in
   widgets, the year card on the cloth, Settings in cards.
 - `documentation/` started: app, screens, design, website, building, reviews. Keep it current.
-- Next: bump `versionName` to 3.21, redraw the store screenshots (the + button and Settings
-  changed), check their captions, then release. Also look at the screens on a tablet and with
-  the largest font size.
+- Next ideas: check the screens on a tablet and at the largest font size; answer the open
+  questions; a widget review screenshot (widgets aren't drawn by the screenshot tests yet).
 
 ## Building and releasing
 
